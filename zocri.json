@@ -56,18 +56,22 @@
       "samples": [
         {
           "name": "Almond",
+          "price": 17900,
           "description": "Smooth milk chocolate with roasted almonds and a rich almond crunch."
         },
         {
           "name": "Nutty",
+          "price": 17900,
           "description": "Smooth milk chocolate with roasted almonds and cashews, a rich nutty crunch and kishmish."
         },
         {
           "name": "Kunafa",
+          "price": 19900,
           "description": "Smooth milk chocolate with handmade pistachio paste, white chocolate and crunchy vermicelli."
         },
         {
           "name": "Caramel",
+          "price": 18900,
           "description": "Smooth milk chocolate with handmade caramel, fresh cream, salted butter and white chocolate."
         },
         {
@@ -76,18 +80,22 @@
         },
         {
           "name": "Crackle",
+          "price": 16900,
           "description": "Smooth milk chocolate with a delightful crunch of rice balls, with no added sugars."
         },
         {
           "name": "Choco Biscuit",
+          "price": 16900,
           "description": "Smooth milk chocolate with a crunchy biscuit filling, with no added sugars."
         },
         {
           "name": "Candy Pop",
+          "price": 17900,
           "description": "Smooth milk chocolate with a playful crunch of colourful candies, with no added sugars."
         },
         {
           "name": "Tuti Fruiti",
+          "price": 16900,
           "description": "Smooth milk chocolate with a delightful blend of tutti fruits and cherry."
         }
       ]
