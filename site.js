@@ -48,6 +48,77 @@
     });
   }
 
+  /* Liquid caramel pill behind the current or hovered link, following the scroll */
+  var navLinks = siteNav ? Array.prototype.slice.call(siteNav.querySelectorAll("a")) : [];
+  var navPill = siteNav ? siteNav.querySelector(".nav-pill") : null;
+  var navSections = navLinks.map(function (a) {
+    var href = a.getAttribute("href") || "";
+    return href.charAt(0) === "#" && href.length > 1 ? document.querySelector(href) : null;
+  });
+  var navHover = null;
+  var navActive = null;
+
+  function isCompactNav() {
+    return window.matchMedia("(max-width: 920px)").matches;
+  }
+  function lightNavLink(link) {
+    navLinks.forEach(function (a) { a.classList.toggle("is-lit", a === link); });
+  }
+  function placeNavPill() {
+    if (!navPill || !siteNav) return;
+    if (isCompactNav()) {
+      navPill.style.opacity = "0";
+      lightNavLink(null);
+      return;
+    }
+    var target = navHover || navActive;
+    if (!target) {
+      navPill.style.opacity = "0";
+      lightNavLink(null);
+      return;
+    }
+    var lr = target.getBoundingClientRect();
+    var nr = siteNav.getBoundingClientRect();
+    navPill.style.width = lr.width + "px";
+    navPill.style.transform = "translateX(" + (lr.left - nr.left - siteNav.clientLeft) + "px)";
+    navPill.style.opacity = "1";
+    lightNavLink(target);
+  }
+  function setActiveSection() {
+    var probe = (window.pageYOffset || 0) + window.innerHeight * 0.42;
+    var currentIndex = -1;
+    navSections.forEach(function (sec, i) {
+      if (sec && sec.getBoundingClientRect().top + (window.pageYOffset || 0) <= probe) currentIndex = i;
+    });
+    var activeLink = currentIndex >= 0 ? navLinks[currentIndex] : null;
+    navLinks.forEach(function (a, i) { a.classList.toggle("is-active", i === currentIndex); });
+    if (activeLink !== navActive) {
+      navActive = activeLink;
+      placeNavPill();
+    }
+  }
+  if (siteNav && navLinks.length) {
+    navLinks.forEach(function (a) {
+      a.addEventListener("mouseenter", function () { navHover = a; placeNavPill(); });
+      a.addEventListener("focus", function () { navHover = a; placeNavPill(); });
+      a.addEventListener("blur", function () { if (navHover === a) { navHover = null; placeNavPill(); } });
+    });
+    siteNav.addEventListener("mouseleave", function () {
+      if (isCompactNav()) return;
+      navHover = null;
+      placeNavPill();
+    });
+    var navTick = false;
+    window.addEventListener("scroll", function () {
+      if (navTick) return;
+      navTick = true;
+      window.requestAnimationFrame(function () { navTick = false; setActiveSection(); placeNavPill(); });
+    }, { passive: true });
+    window.addEventListener("resize", function () { setActiveSection(); placeNavPill(); });
+    setActiveSection();
+    placeNavPill();
+  }
+
   var yearEl = $("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 

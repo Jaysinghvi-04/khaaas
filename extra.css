@@ -227,6 +227,11 @@ body.page-sub main { flex: 1; }
 /* ---------- Owner desk ---------- */
 
 .admin-who { font-size: 13px; font-weight: 600; color: var(--text-soft); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) {
+  .page-admin .admin-who { display: none; }
+  .page-admin .header-actions { gap: 6px; min-width: 0; }
+  .page-admin .header-actions .btn { min-height: 0; height: 42px; padding: 0 13px; font-size: 12.5px; white-space: nowrap; }
+}
 
 .gate-card { max-width: 600px; margin: clamp(12px, 5vh, 56px) auto 0; display: grid; gap: 8px; justify-items: start; }
 .gate-card .sub-title { margin-top: 4px; }
