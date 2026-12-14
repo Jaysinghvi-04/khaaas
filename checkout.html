@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Khaaas Chocolates</title>
+  <meta name="description" content="Checkout your Khaaas Chocolates box. Pay on delivery.">
+  <meta name="theme-color" content="#160C09">
+  <link rel="stylesheet" href="assets/fonts/cormorant-garamond/cormorant-garamond.css">
+  <link rel="stylesheet" href="assets/fonts/manrope/manrope.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="extra.css">
+  <script src="/_zocri/zocri.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#checkout-main">Skip to checkout</a>
+  <header class="site-header is-solid">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Khaaas Chocolates home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.2 11.8L31 16l-11.8 3.2L16 31l-3.2-11.8L1 16l11.8-3.2z" fill="currentColor"/><circle cx="16" cy="16" r="2.7" fill="#160C09"/></svg>
+        <span class="brand-word">Khaaas</span>
+        <span class="brand-sub">Chocolates</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="index.html#shop">Back to the shop</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sub-main" id="checkout-main">
+    <div class="wrap">
+      <div class="sub-head">
+        <p class="kicker">Checkout</p>
+        <h1 class="sub-title">Almost <em>chocolate time.</em></h1>
+        <p class="sub-lead">Pay on delivery. Your order comes to you and you pay when it arrives.</p>
+      </div>
+
+      <div id="checkout-loading" class="panel-card">
+        <p class="loading-line">Opening your box…</p>
+      </div>
+
+      <div id="checkout-empty" class="panel-card empty-card" hidden>
+        <h2>Your box is empty</h2>
+        <p id="checkout-empty-text">Add a few favourites from the shop and come back to checkout.</p>
+        <a class="btn btn-caramel" href="index.html#shop">Browse the chocolates</a>
+      </div>
+
+      <div class="sub-grid" id="checkout-grid" hidden>
+        <form class="panel-card checkout-form" id="checkout-form" novalidate>
+          <h2>Delivery details</h2>
+          <div class="field">
+            <label for="co-name">Full name</label>
+            <input id="co-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Riya Sharma">
+            <p class="field-err" data-err="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="co-phone">Phone number</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">+91</span>
+              <input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required placeholder="98765 43210" aria-label="Phone number, India plus 91">
+            </div>
+            <p class="field-err" data-err="phone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="co-address">Delivery address</label>
+            <textarea id="co-address" name="address" rows="3" autocomplete="street-address" maxlength="500" required placeholder="House, street and area"></textarea>
+            <p class="field-err" data-err="address" hidden></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="co-city">City</label>
+              <input id="co-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required placeholder="Udaipur">
+              <p class="field-err" data-err="city" hidden></p>
+            </div>
+            <div class="field">
+              <label for="co-pincode">Pincode</label>
+              <input id="co-pincode" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" required placeholder="313001">
+              <p class="field-err" data-err="pincode" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="co-note">Note for the shop (optional)</label>
+            <textarea id="co-note" name="note" rows="2" maxlength="300" placeholder="Anything we should know about your order?"></textarea>
+            <p class="field-err" data-err="note" hidden></p>
+          </div>
+          <p class="form-msg" id="checkout-msg" role="alert"></p>
+          <button type="submit" class="btn btn-caramel btn-block" id="checkout-submit">Place order · Pay on delivery</button>
+          <p class="checkout-fine">No payment now. Pay when your chocolates reach you.</p>
+        </form>
+
+        <aside class="panel-card summary-card" aria-label="Order summary">
+          <h2>Your box</h2>
+          <ul class="sum-items" id="sum-items"></ul>
+          <div class="sum-total"><span>To pay on delivery</span><strong id="sum-total">₹0</strong></div>
+          <p class="sum-note">Pay when your order arrives. No payment is taken on this page.</p>
+          <p class="sum-help">Need help? Call <a href="tel:+919468925294">+91 94689 25294</a></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sub-footer">
+    <div class="wrap">
+      <p><span>© <span id="year">2026</span> Khaaas Chocolates, Shastri Circle, Udaipur.</span><a href="index.html">Back to the shop</a></p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

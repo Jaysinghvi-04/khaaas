@@ -1,0 +1,476 @@
+{
+  "ai": {},
+  "keys": {},
+  "mail": {},
+  "allow": {
+    "frames": [],
+    "connect": [],
+    "scripts": []
+  },
+  "files": {
+    "kinds": [
+      "image"
+    ],
+    "maxMB": 5
+  },
+  "notify": [
+    {
+      "id": "new-order",
+      "on": "add",
+      "to": "owner",
+      "body": "{{name}} placed a pay-on-delivery order.",
+      "table": "orders",
+      "title": "New Khaaas order"
+    }
+  ],
+  "signIn": {
+    "text": false,
+    "email": true,
+    "google": true
+  },
+  "tables": {
+    "bars": {
+      "label": "Bars",
+      "access": "catalog",
+      "columns": {
+        "name": {
+          "type": "text",
+          "label": "Flavour",
+          "required": true,
+          "maxLength": 80
+        },
+        "photo": {
+          "type": "image"
+        },
+        "price": {
+          "min": 0,
+          "type": "money",
+          "label": "Price in rupees",
+          "currency": "INR"
+        },
+        "description": {
+          "type": "long-text",
+          "maxLength": 400
+        }
+      },
+      "samples": [
+        {
+          "name": "Almond",
+          "description": "Smooth milk chocolate with roasted almonds and a rich almond crunch."
+        },
+        {
+          "name": "Nutty",
+          "description": "Smooth milk chocolate with roasted almonds and cashews, a rich nutty crunch and kishmish."
+        },
+        {
+          "name": "Kunafa",
+          "description": "Smooth milk chocolate with handmade pistachio paste, white chocolate and crunchy vermicelli."
+        },
+        {
+          "name": "Caramel",
+          "description": "Smooth milk chocolate with handmade caramel, fresh cream, salted butter and white chocolate."
+        },
+        {
+          "name": "Oreo",
+          "description": "Smooth milk chocolate with crunchy Oreo pieces and white chocolate, with no added sugars."
+        },
+        {
+          "name": "Crackle",
+          "description": "Smooth milk chocolate with a delightful crunch of rice balls, with no added sugars."
+        },
+        {
+          "name": "Choco Biscuit",
+          "description": "Smooth milk chocolate with a crunchy biscuit filling, with no added sugars."
+        },
+        {
+          "name": "Candy Pop",
+          "description": "Smooth milk chocolate with a playful crunch of colourful candies, with no added sugars."
+        },
+        {
+          "name": "Tuti Fruiti",
+          "description": "Smooth milk chocolate with a delightful blend of tutti fruits and cherry."
+        }
+      ]
+    },
+    "bites": {
+      "label": "Bites",
+      "access": "catalog",
+      "columns": {
+        "name": {
+          "type": "text",
+          "label": "Flavour",
+          "required": true,
+          "maxLength": 80
+        },
+        "photo": {
+          "type": "image"
+        },
+        "price": {
+          "min": 0,
+          "type": "money",
+          "label": "Price in rupees",
+          "currency": "INR"
+        },
+        "description": {
+          "type": "long-text",
+          "maxLength": 400
+        }
+      },
+      "samples": [
+        {
+          "name": "Almond",
+          "description": "Smooth milk chocolate with roasted almonds and a rich almond crunch."
+        },
+        {
+          "name": "Nutty",
+          "description": "Smooth milk chocolate with roasted almonds and cashews, a rich nutty crunch and kishmish."
+        },
+        {
+          "name": "Kunafa",
+          "description": "Smooth milk chocolate with handmade pistachio paste, white chocolate and crunchy vermicelli."
+        },
+        {
+          "name": "Caramel",
+          "description": "Smooth milk chocolate with handmade caramel, fresh cream, salted butter and white chocolate."
+        },
+        {
+          "name": "Oreo",
+          "description": "Smooth milk chocolate with crunchy Oreo pieces and white chocolate, with no added sugars."
+        },
+        {
+          "name": "Crackle",
+          "description": "Smooth milk chocolate with a delightful crunch of rice balls, with no added sugars."
+        },
+        {
+          "name": "Choco Biscuit",
+          "description": "Smooth milk chocolate with a crunchy biscuit filling, with no added sugars."
+        },
+        {
+          "name": "Candy Pop",
+          "description": "Smooth milk chocolate with a playful crunch of colourful candies, with no added sugars."
+        },
+        {
+          "name": "Tuti Fruiti",
+          "description": "Smooth milk chocolate with a delightful blend of tutti fruits and cherry."
+        }
+      ]
+    },
+    "orders": {
+      "label": "Orders",
+      "access": "orders",
+      "columns": {
+        "city": {
+          "type": "text",
+          "required": true,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "text",
+          "label": "Customer name",
+          "required": true,
+          "maxLength": 100
+        },
+        "note": {
+          "type": "text",
+          "maxLength": 300
+        },
+        "phone": {
+          "type": "phone",
+          "required": true
+        },
+        "status": {
+          "type": "choice",
+          "options": [
+            "new",
+            "confirmed",
+            "out_for_delivery",
+            "delivered",
+            "cancelled"
+          ],
+          "required": true
+        },
+        "address": {
+          "type": "long-text",
+          "required": true,
+          "maxLength": 500
+        },
+        "pincode": {
+          "type": "text",
+          "required": true,
+          "maxLength": 10
+        },
+        "bar_items": {
+          "type": "items",
+          "label": "Bars",
+          "table": "bars"
+        },
+        "bar_total": {
+          "type": "money",
+          "sumOf": "bar_items",
+          "currency": "INR"
+        },
+        "bite_items": {
+          "type": "items",
+          "label": "Bites",
+          "table": "bites"
+        },
+        "bite_total": {
+          "type": "money",
+          "sumOf": "bite_items",
+          "currency": "INR"
+        },
+        "capsule_items": {
+          "type": "items",
+          "label": "Capsules",
+          "table": "capsules"
+        },
+        "capsule_total": {
+          "type": "money",
+          "sumOf": "capsule_items",
+          "currency": "INR"
+        }
+      },
+      "samples": [
+        {
+          "city": "Udaipur",
+          "name": "Riya Sharma",
+          "note": "Please pack the Kunafa separately.",
+          "phone": "+919829011223",
+          "status": "new",
+          "address": "14, Chandpole, near Jagdish Temple",
+          "pincode": "313001",
+          "bar_items": [
+            {
+              "sample": 2,
+              "quantity": 2
+            }
+          ],
+          "bite_items": [
+            {
+              "sample": 3,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "city": "Udaipur",
+          "name": "Aarav Mehta",
+          "phone": "+919414055667",
+          "status": "confirmed",
+          "address": "B-7, Hiran Magri, Sector 4",
+          "pincode": "313002",
+          "capsule_items": [
+            {
+              "sample": 0,
+              "quantity": 1
+            },
+            {
+              "sample": 4,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "city": "Udaipur",
+          "name": "Neha Kothari",
+          "note": "Call before arriving.",
+          "phone": "+919928033445",
+          "status": "out_for_delivery",
+          "address": "22, Fatehpura, near Saheliyon Ki Bari",
+          "pincode": "313001",
+          "bar_items": [
+            {
+              "sample": 3,
+              "quantity": 1
+            }
+          ],
+          "capsule_items": [
+            {
+              "sample": 7,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "city": "Udaipur",
+          "name": "Kabir Joshi",
+          "phone": "+919001077889",
+          "status": "delivered",
+          "address": "5, Shastri Nagar, near Shastri Circle",
+          "pincode": "313001",
+          "bar_items": [
+            {
+              "sample": 4,
+              "quantity": 1
+            }
+          ],
+          "bite_items": [
+            {
+              "sample": 4,
+              "quantity": 2
+            }
+          ],
+          "capsule_items": [
+            {
+              "sample": 5,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "city": "Udaipur",
+          "name": "Meera Panwar",
+          "note": "Cancelled on request.",
+          "phone": "+919828090112",
+          "status": "cancelled",
+          "address": "31, Bhupalpura, near Mohanlal Sukhadia University",
+          "pincode": "313001",
+          "bite_items": [
+            {
+              "sample": 8,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    "reviews": {
+      "label": "Reviews",
+      "access": "posts",
+      "columns": {
+        "name": {
+          "type": "text",
+          "label": "Customer name",
+          "maxLength": 60
+        },
+        "stars": {
+          "max": 5,
+          "min": 1,
+          "type": "number",
+          "label": "Stars out of 5",
+          "integer": true,
+          "required": true
+        },
+        "words": {
+          "type": "long-text",
+          "label": "Review",
+          "required": true,
+          "maxLength": 600
+        },
+        "flavour": {
+          "type": "choice",
+          "options": [
+            "Almond",
+            "Nutty",
+            "Kunafa",
+            "Caramel",
+            "Oreo",
+            "Crackle",
+            "Choco Biscuit",
+            "Candy Pop",
+            "Tuti Fruiti"
+          ]
+        }
+      },
+      "samples": [
+        {
+          "name": "Riya S.",
+          "stars": 5,
+          "words": "The Kunafa bar is unreal. Crunchy, creamy and gone in one sitting.",
+          "flavour": "Kunafa"
+        },
+        {
+          "name": "Aarav M.",
+          "stars": 5,
+          "words": "Ordered bites for a house party. Every flavour had its own fans by the end of the night.",
+          "flavour": "Caramel"
+        },
+        {
+          "name": "Neha K.",
+          "stars": 5,
+          "words": "Rich, fresh and packed carefully. The caramel is my new favourite.",
+          "flavour": "Caramel"
+        },
+        {
+          "name": "Kabir J.",
+          "stars": 4,
+          "words": "Oreo bites are my daily treat now. Deep chocolate, not too sweet.",
+          "flavour": "Oreo"
+        },
+        {
+          "name": "Meera P.",
+          "stars": 5,
+          "words": "Tuti Fruiti tastes like childhood. Handmade quality you can taste.",
+          "flavour": "Tuti Fruiti"
+        }
+      ]
+    },
+    "capsules": {
+      "label": "Capsules",
+      "access": "catalog",
+      "columns": {
+        "name": {
+          "type": "text",
+          "label": "Flavour",
+          "required": true,
+          "maxLength": 80
+        },
+        "photo": {
+          "type": "image"
+        },
+        "price": {
+          "min": 0,
+          "type": "money",
+          "label": "Price in rupees",
+          "currency": "INR"
+        },
+        "description": {
+          "type": "long-text",
+          "maxLength": 400
+        }
+      },
+      "samples": [
+        {
+          "name": "Almond",
+          "description": "Smooth milk chocolate with roasted almonds and a rich almond crunch."
+        },
+        {
+          "name": "Nutty",
+          "description": "Smooth milk chocolate with roasted almonds and cashews, a rich nutty crunch and kishmish."
+        },
+        {
+          "name": "Kunafa",
+          "description": "Smooth milk chocolate with handmade pistachio paste, white chocolate and crunchy vermicelli."
+        },
+        {
+          "name": "Caramel",
+          "description": "Smooth milk chocolate with handmade caramel, fresh cream, salted butter and white chocolate."
+        },
+        {
+          "name": "Oreo",
+          "description": "Smooth milk chocolate with crunchy Oreo pieces and white chocolate, with no added sugars."
+        },
+        {
+          "name": "Crackle",
+          "description": "Smooth milk chocolate with a delightful crunch of rice balls, with no added sugars."
+        },
+        {
+          "name": "Choco Biscuit",
+          "description": "Smooth milk chocolate with a crunchy biscuit filling, with no added sugars."
+        },
+        {
+          "name": "Candy Pop",
+          "description": "Smooth milk chocolate with a playful crunch of colourful candies, with no added sugars."
+        },
+        {
+          "name": "Tuti Fruiti",
+          "description": "Smooth milk chocolate with a delightful blend of tutti fruits and cherry."
+        }
+      ]
+    }
+  },
+  "changes": [],
+  "version": 1,
+  "payments": null,
+  "timeZone": "Asia/Kolkata"
+}

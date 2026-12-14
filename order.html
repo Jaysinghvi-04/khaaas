@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your order · Khaaas Chocolates</title>
+  <meta name="description" content="Track your Khaaas Chocolates order and share a review.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#160C09">
+  <link rel="stylesheet" href="assets/fonts/cormorant-garamond/cormorant-garamond.css">
+  <link rel="stylesheet" href="assets/fonts/manrope/manrope.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="extra.css">
+  <script src="/_zocri/zocri.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="order.js" defer></script>
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#order-main">Skip to your order</a>
+  <header class="site-header is-solid">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Khaaas Chocolates home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.2 11.8L31 16l-11.8 3.2L16 31l-3.2-11.8L1 16l11.8-3.2z" fill="currentColor"/><circle cx="16" cy="16" r="2.7" fill="#160C09"/></svg>
+        <span class="brand-word">Khaaas</span>
+        <span class="brand-sub">Chocolates</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost" href="index.html#shop">Back to the shop</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sub-main" id="order-main">
+    <div class="wrap">
+      <div id="order-loading" class="panel-card">
+        <p class="loading-line">Finding your order…</p>
+      </div>
+
+      <div id="order-missing" class="panel-card empty-card" hidden>
+        <h2>We could not find that order</h2>
+        <p id="order-missing-text">This order may have been placed on another device. Call the shop on +91 94689 25294 and we will help you right away.</p>
+        <a class="btn btn-caramel" href="index.html#shop">Browse the chocolates</a>
+      </div>
+
+      <div id="order-view" hidden>
+        <div class="sub-head">
+          <p class="kicker" id="order-kicker">Your order</p>
+          <h1 class="sub-title" id="order-title">Thank you.</h1>
+          <p class="sub-lead" id="order-lead"></p>
+          <p class="sample-flag" id="order-sample" hidden>Sample order from the preview. No real delivery is scheduled.</p>
+        </div>
+
+        <div class="sub-grid order-grid">
+          <div class="order-main">
+            <section class="panel-card order-card" aria-label="Order details">
+              <div class="order-top">
+                <div>
+                  <span class="order-ref" id="order-ref">#</span>
+                  <p class="ao-date" id="order-date"></p>
+                </div>
+                <span class="status-pill status-new" id="order-status">Order placed</span>
+              </div>
+              <div id="order-tracker" class="tracker" aria-label="Order progress"></div>
+              <p class="order-cancelled" id="order-cancelled" hidden>This order was cancelled. Call the shop if you have any questions.</p>
+              <ul class="sum-items" id="order-items"></ul>
+              <div class="sum-total"><span>To pay on delivery</span><strong id="order-total">₹0</strong></div>
+              <div class="order-details" id="order-details"></div>
+            </section>
+          </div>
+
+          <aside class="order-side">
+            <div class="review-panel" data-review-root data-require-order="true" data-return-to="">
+              <h3>How were your chocolates?</h3>
+              <p class="review-panel-note" data-review-note>Reviews are open to customers who have ordered from Khaaas.</p>
+              <div class="review-gate" data-review-gate></div>
+              <form class="review-form" data-review-form hidden novalidate>
+                <fieldset class="stars-field">
+                  <legend>Your rating</legend>
+                  <div class="stars-input">
+                    <input type="radio" name="stars" id="or-star-5" value="5"><label for="or-star-5" title="5 stars"><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label>
+                    <input type="radio" name="stars" id="or-star-4" value="4"><label for="or-star-4" title="4 stars"><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label>
+                    <input type="radio" name="stars" id="or-star-3" value="3"><label for="or-star-3" title="3 stars"><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label>
+                    <input type="radio" name="stars" id="or-star-2" value="2"><label for="or-star-2" title="2 stars"><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label>
+                    <input type="radio" name="stars" id="or-star-1" value="1"><label for="or-star-1" title="1 star"><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label>
+                  </div>
+                  <p class="field-err" data-err="stars" hidden></p>
+                </fieldset>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="or-flavour">Flavour (optional)</label>
+                    <select id="or-flavour" name="flavour">
+                      <option value="">All of them</option>
+                      <option value="Almond">Almond</option>
+                      <option value="Nutty">Nutty</option>
+                      <option value="Kunafa">Kunafa</option>
+                      <option value="Caramel">Caramel</option>
+                      <option value="Oreo">Oreo</option>
+                      <option value="Crackle">Crackle</option>
+                      <option value="Choco Biscuit">Choco Biscuit</option>
+                      <option value="Candy Pop">Candy Pop</option>
+                      <option value="Tuti Fruiti">Tuti Fruiti</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="or-name">Your name</label>
+                    <input id="or-name" name="name" type="text" maxlength="60" autocomplete="given-name" placeholder="Riya">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="or-words">Your review</label>
+                  <textarea id="or-words" name="words" rows="3" maxlength="600" required placeholder="Tell us how your chocolates were…"></textarea>
+                  <p class="field-err" data-err="words" hidden></p>
+                </div>
+                <div class="review-actions">
+                  <button type="submit" class="btn btn-caramel">Post review</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-review-signout hidden>Not you? Sign out</button>
+                </div>
+                <p class="form-msg" data-review-msg role="status"></p>
+              </form>
+            </div>
+
+            <div class="panel-card order-help">
+              <h2>Need anything?</h2>
+              <p>Call the shop any hour, every day. We are happy to help with your order.</p>
+              <a class="btn btn-caramel btn-block" href="tel:+919468925294">Call +91 94689 25294</a>
+              <a class="btn btn-ghost btn-block" href="index.html#shop">Order more chocolates</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sub-footer">
+    <div class="wrap">
+      <p><span>© <span id="year">2026</span> Khaaas Chocolates, Shastri Circle, Udaipur.</span><a href="index.html">Back to the shop</a></p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

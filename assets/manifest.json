@@ -1,0 +1,219 @@
+{
+  "about": "Made by Zocri's asset tool. Paths are from the project's top folder; a page in a subfolder adds ../ before them.",
+  "images": {
+    "assets/img/almond": {
+      "source": "assets/Almond.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/almond-640.avif 640w, assets/img/almond-960.avif 960w, assets/img/almond-1280.avif 1280w, assets/img/almond-1536.avif 1536w",
+      "webp": "assets/img/almond-640.webp 640w, assets/img/almond-960.webp 960w, assets/img/almond-1280.webp 1280w, assets/img/almond-1536.webp 1536w",
+      "src": "assets/img/almond-1280.webp",
+      "files": [
+        {"path":"assets/img/almond-640.avif","width":640,"height":427,"bytes":27287},
+        {"path":"assets/img/almond-640.webp","width":640,"height":427,"bytes":45144},
+        {"path":"assets/img/almond-960.avif","width":960,"height":640,"bytes":48678},
+        {"path":"assets/img/almond-960.webp","width":960,"height":640,"bytes":81220},
+        {"path":"assets/img/almond-1280.avif","width":1280,"height":853,"bytes":72130},
+        {"path":"assets/img/almond-1280.webp","width":1280,"height":853,"bytes":118492},
+        {"path":"assets/img/almond-1536.avif","width":1536,"height":1024,"bytes":90663},
+        {"path":"assets/img/almond-1536.webp","width":1536,"height":1024,"bytes":151424}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/almond-640.avif 640w, assets/img/almond-960.avif 960w, assets/img/almond-1280.avif 1280w, assets/img/almond-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/almond-1280.webp\" srcset=\"assets/img/almond-640.webp 640w, assets/img/almond-960.webp 960w, assets/img/almond-1280.webp 1280w, assets/img/almond-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/nutty": {
+      "source": "assets/Nutty.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/nutty-640.avif 640w, assets/img/nutty-960.avif 960w, assets/img/nutty-1280.avif 1280w, assets/img/nutty-1536.avif 1536w",
+      "webp": "assets/img/nutty-640.webp 640w, assets/img/nutty-960.webp 960w, assets/img/nutty-1280.webp 1280w, assets/img/nutty-1536.webp 1536w",
+      "src": "assets/img/nutty-1280.webp",
+      "files": [
+        {"path":"assets/img/nutty-640.avif","width":640,"height":427,"bytes":27530},
+        {"path":"assets/img/nutty-640.webp","width":640,"height":427,"bytes":46490},
+        {"path":"assets/img/nutty-960.avif","width":960,"height":640,"bytes":49517},
+        {"path":"assets/img/nutty-960.webp","width":960,"height":640,"bytes":82308},
+        {"path":"assets/img/nutty-1280.avif","width":1280,"height":853,"bytes":72904},
+        {"path":"assets/img/nutty-1280.webp","width":1280,"height":853,"bytes":120774},
+        {"path":"assets/img/nutty-1536.avif","width":1536,"height":1024,"bytes":93443},
+        {"path":"assets/img/nutty-1536.webp","width":1536,"height":1024,"bytes":152896}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/nutty-640.avif 640w, assets/img/nutty-960.avif 960w, assets/img/nutty-1280.avif 1280w, assets/img/nutty-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/nutty-1280.webp\" srcset=\"assets/img/nutty-640.webp 640w, assets/img/nutty-960.webp 960w, assets/img/nutty-1280.webp 1280w, assets/img/nutty-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/kunafa": {
+      "source": "assets/Kunafa.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/kunafa-640.avif 640w, assets/img/kunafa-960.avif 960w, assets/img/kunafa-1280.avif 1280w, assets/img/kunafa-1536.avif 1536w",
+      "webp": "assets/img/kunafa-640.webp 640w, assets/img/kunafa-960.webp 960w, assets/img/kunafa-1280.webp 1280w, assets/img/kunafa-1536.webp 1536w",
+      "src": "assets/img/kunafa-1280.webp",
+      "files": [
+        {"path":"assets/img/kunafa-640.avif","width":640,"height":427,"bytes":30900},
+        {"path":"assets/img/kunafa-640.webp","width":640,"height":427,"bytes":52034},
+        {"path":"assets/img/kunafa-960.avif","width":960,"height":640,"bytes":56334},
+        {"path":"assets/img/kunafa-960.webp","width":960,"height":640,"bytes":94126},
+        {"path":"assets/img/kunafa-1280.avif","width":1280,"height":853,"bytes":83301},
+        {"path":"assets/img/kunafa-1280.webp","width":1280,"height":853,"bytes":140754},
+        {"path":"assets/img/kunafa-1536.avif","width":1536,"height":1024,"bytes":104672},
+        {"path":"assets/img/kunafa-1536.webp","width":1536,"height":1024,"bytes":176302}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/kunafa-640.avif 640w, assets/img/kunafa-960.avif 960w, assets/img/kunafa-1280.avif 1280w, assets/img/kunafa-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/kunafa-1280.webp\" srcset=\"assets/img/kunafa-640.webp 640w, assets/img/kunafa-960.webp 960w, assets/img/kunafa-1280.webp 1280w, assets/img/kunafa-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/caramel": {
+      "source": "assets/Caramel.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/caramel-640.avif 640w, assets/img/caramel-960.avif 960w, assets/img/caramel-1280.avif 1280w, assets/img/caramel-1536.avif 1536w",
+      "webp": "assets/img/caramel-640.webp 640w, assets/img/caramel-960.webp 960w, assets/img/caramel-1280.webp 1280w, assets/img/caramel-1536.webp 1536w",
+      "src": "assets/img/caramel-1280.webp",
+      "files": [
+        {"path":"assets/img/caramel-640.avif","width":640,"height":427,"bytes":27690},
+        {"path":"assets/img/caramel-640.webp","width":640,"height":427,"bytes":46612},
+        {"path":"assets/img/caramel-960.avif","width":960,"height":640,"bytes":49026},
+        {"path":"assets/img/caramel-960.webp","width":960,"height":640,"bytes":81800},
+        {"path":"assets/img/caramel-1280.avif","width":1280,"height":853,"bytes":71855},
+        {"path":"assets/img/caramel-1280.webp","width":1280,"height":853,"bytes":118964},
+        {"path":"assets/img/caramel-1536.avif","width":1536,"height":1024,"bytes":91991},
+        {"path":"assets/img/caramel-1536.webp","width":1536,"height":1024,"bytes":150842}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/caramel-640.avif 640w, assets/img/caramel-960.avif 960w, assets/img/caramel-1280.avif 1280w, assets/img/caramel-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/caramel-1280.webp\" srcset=\"assets/img/caramel-640.webp 640w, assets/img/caramel-960.webp 960w, assets/img/caramel-1280.webp 1280w, assets/img/caramel-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/oreo": {
+      "source": "assets/Oreo.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/oreo-640.avif 640w, assets/img/oreo-960.avif 960w, assets/img/oreo-1280.avif 1280w, assets/img/oreo-1536.avif 1536w",
+      "webp": "assets/img/oreo-640.webp 640w, assets/img/oreo-960.webp 960w, assets/img/oreo-1280.webp 1280w, assets/img/oreo-1536.webp 1536w",
+      "src": "assets/img/oreo-1280.webp",
+      "files": [
+        {"path":"assets/img/oreo-640.avif","width":640,"height":427,"bytes":29678},
+        {"path":"assets/img/oreo-640.webp","width":640,"height":427,"bytes":49626},
+        {"path":"assets/img/oreo-960.avif","width":960,"height":640,"bytes":53599},
+        {"path":"assets/img/oreo-960.webp","width":960,"height":640,"bytes":89994},
+        {"path":"assets/img/oreo-1280.avif","width":1280,"height":853,"bytes":79217},
+        {"path":"assets/img/oreo-1280.webp","width":1280,"height":853,"bytes":133520},
+        {"path":"assets/img/oreo-1536.avif","width":1536,"height":1024,"bytes":98681},
+        {"path":"assets/img/oreo-1536.webp","width":1536,"height":1024,"bytes":168964}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/oreo-640.avif 640w, assets/img/oreo-960.avif 960w, assets/img/oreo-1280.avif 1280w, assets/img/oreo-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/oreo-1280.webp\" srcset=\"assets/img/oreo-640.webp 640w, assets/img/oreo-960.webp 960w, assets/img/oreo-1280.webp 1280w, assets/img/oreo-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/crackle": {
+      "source": "assets/Crackle.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/crackle-640.avif 640w, assets/img/crackle-960.avif 960w, assets/img/crackle-1280.avif 1280w, assets/img/crackle-1536.avif 1536w",
+      "webp": "assets/img/crackle-640.webp 640w, assets/img/crackle-960.webp 960w, assets/img/crackle-1280.webp 1280w, assets/img/crackle-1536.webp 1536w",
+      "src": "assets/img/crackle-1280.webp",
+      "files": [
+        {"path":"assets/img/crackle-640.avif","width":640,"height":427,"bytes":30007},
+        {"path":"assets/img/crackle-640.webp","width":640,"height":427,"bytes":50578},
+        {"path":"assets/img/crackle-960.avif","width":960,"height":640,"bytes":53779},
+        {"path":"assets/img/crackle-960.webp","width":960,"height":640,"bytes":89816},
+        {"path":"assets/img/crackle-1280.avif","width":1280,"height":853,"bytes":78356},
+        {"path":"assets/img/crackle-1280.webp","width":1280,"height":853,"bytes":129708},
+        {"path":"assets/img/crackle-1536.avif","width":1536,"height":1024,"bytes":99495},
+        {"path":"assets/img/crackle-1536.webp","width":1536,"height":1024,"bytes":163306}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/crackle-640.avif 640w, assets/img/crackle-960.avif 960w, assets/img/crackle-1280.avif 1280w, assets/img/crackle-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/crackle-1280.webp\" srcset=\"assets/img/crackle-640.webp 640w, assets/img/crackle-960.webp 960w, assets/img/crackle-1280.webp 1280w, assets/img/crackle-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/choco-biscuit": {
+      "source": "assets/Choco-Biscuit.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/choco-biscuit-640.avif 640w, assets/img/choco-biscuit-960.avif 960w, assets/img/choco-biscuit-1280.avif 1280w, assets/img/choco-biscuit-1536.avif 1536w",
+      "webp": "assets/img/choco-biscuit-640.webp 640w, assets/img/choco-biscuit-960.webp 960w, assets/img/choco-biscuit-1280.webp 1280w, assets/img/choco-biscuit-1536.webp 1536w",
+      "src": "assets/img/choco-biscuit-1280.webp",
+      "files": [
+        {"path":"assets/img/choco-biscuit-640.avif","width":640,"height":427,"bytes":30126},
+        {"path":"assets/img/choco-biscuit-640.webp","width":640,"height":427,"bytes":50972},
+        {"path":"assets/img/choco-biscuit-960.avif","width":960,"height":640,"bytes":55516},
+        {"path":"assets/img/choco-biscuit-960.webp","width":960,"height":640,"bytes":92072},
+        {"path":"assets/img/choco-biscuit-1280.avif","width":1280,"height":853,"bytes":81817},
+        {"path":"assets/img/choco-biscuit-1280.webp","width":1280,"height":853,"bytes":136482},
+        {"path":"assets/img/choco-biscuit-1536.avif","width":1536,"height":1024,"bytes":103309},
+        {"path":"assets/img/choco-biscuit-1536.webp","width":1536,"height":1024,"bytes":169392}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/choco-biscuit-640.avif 640w, assets/img/choco-biscuit-960.avif 960w, assets/img/choco-biscuit-1280.avif 1280w, assets/img/choco-biscuit-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/choco-biscuit-1280.webp\" srcset=\"assets/img/choco-biscuit-640.webp 640w, assets/img/choco-biscuit-960.webp 960w, assets/img/choco-biscuit-1280.webp 1280w, assets/img/choco-biscuit-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/candy-pop": {
+      "source": "assets/Candy-Pop.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/candy-pop-640.avif 640w, assets/img/candy-pop-960.avif 960w, assets/img/candy-pop-1280.avif 1280w, assets/img/candy-pop-1536.avif 1536w",
+      "webp": "assets/img/candy-pop-640.webp 640w, assets/img/candy-pop-960.webp 960w, assets/img/candy-pop-1280.webp 1280w, assets/img/candy-pop-1536.webp 1536w",
+      "src": "assets/img/candy-pop-1280.webp",
+      "files": [
+        {"path":"assets/img/candy-pop-640.avif","width":640,"height":427,"bytes":30405},
+        {"path":"assets/img/candy-pop-640.webp","width":640,"height":427,"bytes":50188},
+        {"path":"assets/img/candy-pop-960.avif","width":960,"height":640,"bytes":54165},
+        {"path":"assets/img/candy-pop-960.webp","width":960,"height":640,"bytes":89352},
+        {"path":"assets/img/candy-pop-1280.avif","width":1280,"height":853,"bytes":79035},
+        {"path":"assets/img/candy-pop-1280.webp","width":1280,"height":853,"bytes":130876},
+        {"path":"assets/img/candy-pop-1536.avif","width":1536,"height":1024,"bytes":98564},
+        {"path":"assets/img/candy-pop-1536.webp","width":1536,"height":1024,"bytes":163320}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/candy-pop-640.avif 640w, assets/img/candy-pop-960.avif 960w, assets/img/candy-pop-1280.avif 1280w, assets/img/candy-pop-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/candy-pop-1280.webp\" srcset=\"assets/img/candy-pop-640.webp 640w, assets/img/candy-pop-960.webp 960w, assets/img/candy-pop-1280.webp 1280w, assets/img/candy-pop-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/tuti-fruiti": {
+      "source": "assets/Tuti-Fruiti.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/tuti-fruiti-640.avif 640w, assets/img/tuti-fruiti-960.avif 960w, assets/img/tuti-fruiti-1280.avif 1280w, assets/img/tuti-fruiti-1536.avif 1536w",
+      "webp": "assets/img/tuti-fruiti-640.webp 640w, assets/img/tuti-fruiti-960.webp 960w, assets/img/tuti-fruiti-1280.webp 1280w, assets/img/tuti-fruiti-1536.webp 1536w",
+      "src": "assets/img/tuti-fruiti-1280.webp",
+      "files": [
+        {"path":"assets/img/tuti-fruiti-640.avif","width":640,"height":427,"bytes":29353},
+        {"path":"assets/img/tuti-fruiti-640.webp","width":640,"height":427,"bytes":48946},
+        {"path":"assets/img/tuti-fruiti-960.avif","width":960,"height":640,"bytes":52925},
+        {"path":"assets/img/tuti-fruiti-960.webp","width":960,"height":640,"bytes":86508},
+        {"path":"assets/img/tuti-fruiti-1280.avif","width":1280,"height":853,"bytes":77408},
+        {"path":"assets/img/tuti-fruiti-1280.webp","width":1280,"height":853,"bytes":125666},
+        {"path":"assets/img/tuti-fruiti-1536.avif","width":1536,"height":1024,"bytes":97905},
+        {"path":"assets/img/tuti-fruiti-1536.webp","width":1536,"height":1024,"bytes":157670}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/tuti-fruiti-640.avif 640w, assets/img/tuti-fruiti-960.avif 960w, assets/img/tuti-fruiti-1280.avif 1280w, assets/img/tuti-fruiti-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/tuti-fruiti-1280.webp\" srcset=\"assets/img/tuti-fruiti-640.webp 640w, assets/img/tuti-fruiti-960.webp 960w, assets/img/tuti-fruiti-1280.webp 1280w, assets/img/tuti-fruiti-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    }
+  },
+  "videos": {},
+  "posters": {},
+  "fonts": {
+    "assets/fonts/cormorant-garamond/cormorant-garamond": {
+      "family": "Cormorant Garamond",
+      "from": "Google Fonts",
+      "css": "assets/fonts/cormorant-garamond/cormorant-garamond.css",
+      "files": [
+        {"path":"assets/fonts/cormorant-garamond/cormorant-garamond-500-700-normal-latin-ext.woff2","weight":"500 700","style":"normal","subset":"latin-ext","bytes":33740},
+        {"path":"assets/fonts/cormorant-garamond/cormorant-garamond-500-700-normal-latin.woff2","weight":"500 700","style":"normal","subset":"latin","bytes":37776}
+      ],
+      "fontFace": [
+        "@font-face {\n  font-family: 'Cormorant Garamond';\n  font-style: normal;\n  font-weight: 500 700;\n  font-display: swap;\n  src: url('assets/fonts/cormorant-garamond/cormorant-garamond-500-700-normal-latin-ext.woff2') format('woff2');\n  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}",
+        "@font-face {\n  font-family: 'Cormorant Garamond';\n  font-style: normal;\n  font-weight: 500 700;\n  font-display: swap;\n  src: url('assets/fonts/cormorant-garamond/cormorant-garamond-500-700-normal-latin.woff2') format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}"
+      ],
+      "preload": "assets/fonts/cormorant-garamond/cormorant-garamond-500-700-normal-latin.woff2",
+      "use": "font-family: 'Cormorant Garamond';"
+    },
+    "assets/fonts/manrope/manrope": {
+      "family": "Manrope",
+      "from": "Google Fonts",
+      "css": "assets/fonts/manrope/manrope.css",
+      "files": [
+        {"path":"assets/fonts/manrope/manrope-400-800-normal-latin-ext.woff2","weight":"400 800","style":"normal","subset":"latin-ext","bytes":15212},
+        {"path":"assets/fonts/manrope/manrope-400-800-normal-latin.woff2","weight":"400 800","style":"normal","subset":"latin","bytes":24436}
+      ],
+      "fontFace": [
+        "@font-face {\n  font-family: 'Manrope';\n  font-style: normal;\n  font-weight: 400 800;\n  font-display: swap;\n  src: url('assets/fonts/manrope/manrope-400-800-normal-latin-ext.woff2') format('woff2');\n  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;\n}",
+        "@font-face {\n  font-family: 'Manrope';\n  font-style: normal;\n  font-weight: 400 800;\n  font-display: swap;\n  src: url('assets/fonts/manrope/manrope-400-800-normal-latin.woff2') format('woff2');\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}"
+      ],
+      "preload": "assets/fonts/manrope/manrope-400-800-normal-latin.woff2",
+      "use": "font-family: 'Manrope';"
+    }
+  }
+}
