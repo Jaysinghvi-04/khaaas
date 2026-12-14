@@ -206,6 +206,36 @@ body.page-sub main { flex: 1; }
 .receipt-card .sum-item { animation: sum-in .5s var(--ease-out) both; animation-delay: calc(.12s + var(--i, 0) * 55ms); }
 .receipt-actions { display: grid; gap: 10px; margin-top: 18px; }
 
+.pay-step { display: grid; gap: 12px; justify-items: center; width: 100%; align-content: start; }
+.pay-step[hidden] { display: none !important; }
+.pay-step h2 { margin-bottom: 0; }
+.pay-step .btn { margin-top: 4px; }
+.pay-step .btn + .btn { margin-top: 0; }
+.pay-step .form-msg { margin: 0; }
+.pay-step .form-msg:empty { display: none; }
+#bill-step { animation: sum-in .45s var(--ease-out) both; }
+.bill-done-mark {
+  width: 68px; height: 68px; margin-top: 4px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 31px; font-weight: 800; line-height: 1; color: #160C09;
+  background: radial-gradient(circle at 30% 25%, #F8D2B2, #E6A57E 62%, #C98552);
+  box-shadow: 0 0 0 6px rgba(230, 165, 126, .16), 0 14px 30px rgba(8, 3, 2, .45);
+}
+.bill-ready-amount { display: grid; gap: 3px; justify-items: center; margin: 2px 0 4px; }
+.bill-ready-amount span {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.8vw, 50px);
+  line-height: 1;
+  color: var(--caramel);
+  font-variant-numeric: tabular-nums;
+}
+.bill-ready-amount small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rose); }
+@media (prefers-reduced-motion: reduce) {
+  #bill-step { animation: none !important; }
+}
+
 /* ---------- Order status ---------- */
 
 .order-card .order-top {

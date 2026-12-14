@@ -17,6 +17,7 @@
   <script src="common.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="flourish.js" defer></script>
+  <script src="bill-pdf.js" defer></script>
   <script src="checkout.js" defer></script>
 </head>
 <body class="page-sub">
@@ -49,7 +50,7 @@
         <div class="sub-head">
           <p class="kicker">Checkout</p>
           <h1 class="sub-title">Your <em>bag.</em></h1>
-          <p class="sub-lead">Check your chocolates and bill, tell us where to deliver, then tap Pay. Your complete bill receipt opens in WhatsApp and a UPI QR for the amount is made for you.</p>
+          <p class="sub-lead">Check your chocolates and bill, tell us where to deliver, then tap Pay. A UPI QR for the exact amount is made for you. Once you have paid, your bill PDF is created and opens on WhatsApp.</p>
         </div>
 
         <form class="sub-grid" id="checkout-form" novalidate>
@@ -108,7 +109,7 @@
             <ul class="bill-lines" id="bill-lines"></ul>
             <div class="bill-count-row"><span>Total items</span><strong id="bill-qty">0</strong></div>
             <div class="sum-total"><span>Amount to pay</span><strong id="sum-total">₹0</strong></div>
-            <p class="sum-note">Tap Pay to open your complete bill receipt in WhatsApp and get a UPI QR for this exact amount.</p>
+            <p class="sum-note">Tap Pay to get a UPI QR for this exact amount. After you pay, your bill PDF is made and opens on WhatsApp.</p>
             <p class="form-msg" id="checkout-msg" role="alert"></p>
             <button type="submit" class="btn btn-caramel btn-block" id="checkout-submit">Pay</button>
             <p class="checkout-fine">Pay by UPI to 9468925294@upi, or pay on delivery when your chocolates arrive.</p>
@@ -121,21 +122,38 @@
         <div class="sub-head">
           <p class="kicker" id="paid-kicker">Order placed</p>
           <h1 class="sub-title" id="paid-title">Scan to <em>pay.</em></h1>
-          <p class="sub-lead" id="paid-lead">Your complete bill receipt is ready in WhatsApp. Send it to the shop there, then scan this QR with any UPI app to pay the amount.</p>
+          <p class="sub-lead" id="paid-lead">Scan this QR with any UPI app and pay the exact bill amount. Once you have paid, tap the button below and your bill PDF will be made and opened on WhatsApp.</p>
         </div>
 
         <div class="sub-grid">
           <section class="panel-card qr-card" aria-label="Payment QR">
-            <h2>Pay by UPI</h2>
-            <div class="qr-frame">
-              <img id="pay-qr" alt="UPI payment QR code for this order" width="320" height="320" decoding="async">
+            <div class="pay-step" id="pay-step">
+              <h2>Pay by UPI</h2>
+              <div class="qr-frame">
+                <img id="pay-qr" alt="UPI payment QR code for this order" width="320" height="320" decoding="async">
+              </div>
+              <p class="qr-fallback" id="qr-fallback" hidden>Pay to UPI ID <strong id="qr-fallback-upi">9468925294@upi</strong> in any UPI app.</p>
+              <p class="qr-amount" id="qr-amount">₹0</p>
+              <p class="qr-upi">UPI ID <strong id="qr-upi">9468925294@upi</strong></p>
+              <p class="qr-hint">Open any UPI app, scan this QR and pay the exact bill amount. Stay on this page until the payment is done.</p>
+              <button type="button" class="btn btn-caramel btn-block" id="paid-confirm">I have paid · Create my bill PDF</button>
+              <button type="button" class="btn btn-ghost btn-block btn-sm" id="paid-cod">Paying on delivery instead</button>
+              <p class="qr-hint">After you tap the button above, your bill PDF is made and WhatsApp opens with it for the shop.</p>
             </div>
-            <p class="qr-fallback" id="qr-fallback" hidden>Pay to UPI ID <strong id="qr-fallback-upi">9468925294@upi</strong> in any UPI app.</p>
-            <p class="qr-amount" id="qr-amount">₹0</p>
-            <p class="qr-upi">UPI ID <strong id="qr-upi">9468925294@upi</strong></p>
-            <p class="qr-hint">Open any UPI app, scan this QR and pay the exact bill amount.</p>
-            <a class="btn btn-caramel btn-block" id="wa-open" href="#" target="_blank" rel="noopener">Open WhatsApp with my bill</a>
-            <p class="qr-hint" id="wa-hint">Press send in the WhatsApp chat so the shop receives your bill receipt.</p>
+
+            <div class="pay-step" id="bill-step" hidden>
+              <div class="bill-done-mark" aria-hidden="true">✓</div>
+              <h2 id="bill-step-title">Payment done</h2>
+              <p class="qr-hint" id="bill-step-text">Your bill PDF is being made. WhatsApp will open with it in a moment.</p>
+              <div class="bill-ready-amount">
+                <span id="bill-step-total">₹0</span>
+                <small id="bill-step-mode">Paid by UPI</small>
+              </div>
+              <button type="button" class="btn btn-caramel btn-block" id="bill-send">Open WhatsApp with my bill PDF</button>
+              <a class="btn btn-ghost btn-block" id="bill-download" href="#" download>Download bill PDF</a>
+              <p class="form-msg" id="bill-msg" role="alert"></p>
+              <p class="qr-hint" id="bill-hint"></p>
+            </div>
           </section>
 
           <aside class="panel-card receipt-card" aria-label="Bill receipt">

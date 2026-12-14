@@ -1,4 +1,4 @@
-/* Khaaas Chocolates checkout: the bag, the bill, the WhatsApp receipt and the UPI QR */
+/* Khaaas Chocolates checkout: the bag, the UPI QR, and the bill PDF sent on WhatsApp */
 (function () {
   "use strict";
   var K = window.KHAAAS;
@@ -7,6 +7,7 @@
   var items = []; // { table, qty, row }
   var placing = false;
   var lastTotal = null;
+  var current = null; // the placed order shown on the payment stage
 
   var yearEl = $("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -14,6 +15,18 @@
   function show(id, on) { var el = $(id); if (el) el.hidden = !on; }
   function setMsg(text, isErr) {
     var el = $("checkout-msg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("is-error", !!isErr);
+  }
+  function setBillMsg(text, isErr) {
+    var el = $("bill-msg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("is-error", !!isErr);
+  }
+  function setBillHint(text, isErr) {
+    var el = $("bill-hint");
     if (!el) return;
     el.textContent = text || "";
     el.classList.toggle("is-error", !!isErr);
@@ -131,7 +144,7 @@
     renderBag();
   }
 
-  function loadCart() {
+  function loadCartFromQuery() {
     var params = new URLSearchParams(window.location.search);
     var cart = K.queryToCart(params.get("cart") || "");
     if (!cart.length) { showEmpty(); return; }
@@ -154,6 +167,35 @@
       show("paid-stage", false);
       show("bag-stage", true);
       renderBag();
+    });
+  }
+
+  function loadCart() {
+    var params = new URLSearchParams(window.location.search);
+    var orderId = params.get("order") || "";
+    if (!orderId) { loadCartFromQuery(); return; }
+    if (!z) {
+      $("checkout-loading").innerHTML = '<p class="loading-line">Checkout could not be reached. Check your connection and reload the page.</p>';
+      return;
+    }
+    z.table("orders").get(orderId).then(function (row) {
+      if (!row) return false;
+      var lines = K.orderLines(row);
+      var total = K.orderTotal(row);
+      if (!lines.length || !total) return false;
+      items = lines.map(function (l) {
+        return { table: l.type.table, qty: l.qty, row: { name: l.name, price: l.unit } };
+      });
+      var ref = K.orderRef(row);
+      var created = row.createdAt ? new Date(row.createdAt).getTime() : Date.now();
+      if (isNaN(created)) created = Date.now();
+      show("checkout-loading", false);
+      show("checkout-empty", false);
+      show("bag-stage", false);
+      showPaidStage(row, ref, created, upiUri(total, ref), total);
+      return true;
+    }).catch(function () { return false; }).then(function (ok) {
+      if (!ok) loadCartFromQuery();
     });
   }
 
@@ -194,27 +236,33 @@
     return String(phone || "");
   }
 
-  function buildReceiptText(row, ref, dateMs, total) {
+  function refCode(ref) {
+    return String(ref || "").replace(/^#/, "");
+  }
+
+  function buildReceiptText(order, ref, dateMs, total, mode, fileName, attached) {
     var lines = [];
+    var paid = mode === "upi";
     lines.push("Khaaas Chocolates: Order Bill");
     lines.push("Order " + ref);
     lines.push(K.formatDateTime(dateMs));
+    lines.push("Payment: " + (paid ? "PAID by UPI (" + K.shop.upiId + ")" : "Pay on delivery"));
     lines.push("");
-    items.forEach(function (it) {
+    order.items.forEach(function (it) {
       var t = K.type(it.table);
       var title = K.productTitle(t.key, it.row.name);
       var price = K.priceOf(it.row);
       lines.push(it.qty + " x " + title + ": " + K.money(price * it.qty));
     });
     lines.push("");
-    lines.push("Total to pay: " + K.money(total));
+    lines.push((paid ? "Total paid: " : "Total to pay: ") + K.money(total));
     lines.push("");
-    lines.push("Name: " + (row.name || ""));
-    lines.push("Phone: " + phoneText(row.phone));
-    lines.push("Address: " + [row.address, row.city, row.pincode].filter(Boolean).join(", "));
-    if (row.note) lines.push("Note: " + row.note);
+    lines.push("Name: " + (order.row.name || ""));
+    lines.push("Phone: " + phoneText(order.row.phone));
+    lines.push("Address: " + [order.row.address, order.row.city, order.row.pincode].filter(Boolean).join(", "));
+    if (order.row.note) lines.push("Note: " + order.row.note);
     lines.push("");
-    lines.push("Pay by UPI: " + K.shop.upiId);
+    lines.push("Bill PDF: " + fileName + (attached ? " (attached with this message)" : " (downloaded, attaching it here)"));
     return lines.join("\n");
   }
 
@@ -238,7 +286,7 @@
 
   function upiUri(amountMinor, ref) {
     var amt = (amountMinor / 100).toFixed(2);
-    var note = "Khaaas Order " + String(ref || "").replace(/^#/, "");
+    var note = "Khaaas Order " + refCode(ref);
     return "upi://pay?pa=" + encodeURIComponent(K.shop.upiId) +
       "&pn=" + encodeURIComponent(K.shop.name) +
       "&am=" + encodeURIComponent(amt) +
@@ -281,9 +329,276 @@
     qrUnavailable();
   }
 
-  function showPaidStage(row, ref, dateMs, waLink, upi, total, autoOpened) {
+  /* ---------- The bill PDF ---------- */
+
+  function billData(order, mode) {
+    return {
+      shop: K.shop,
+      ref: order.ref,
+      dateMs: order.dateMs,
+      payment: mode,
+      total: order.total,
+      customer: {
+        name: order.row.name || "",
+        phone: phoneText(order.row.phone),
+        address: order.row.address || "",
+        city: order.row.city || "",
+        pincode: order.row.pincode || "",
+        note: order.row.note || ""
+      },
+      items: order.items.map(function (it) {
+        var t = K.type(it.table);
+        var unit = K.priceOf(it.row);
+        return { title: K.productTitle(t.key, it.row.name), qty: it.qty, unit: unit, line: unit * it.qty };
+      })
+    };
+  }
+
+  function preparePdf(order, mode) {
+    if (order.pdfByMode[mode]) return Promise.resolve(order.pdfByMode[mode]);
+    if (order.pdfPendingByMode[mode]) return order.pdfPendingByMode[mode];
+    if (!window.KHAAAS_BILL) return Promise.reject(new Error("The bill maker did not load."));
+    var p = window.KHAAAS_BILL.build(billData(order, mode)).then(function (blob) {
+      var fileName = "Khaaas-Bill-" + refCode(order.ref) + ".pdf";
+      var file = null;
+      try { file = new File([blob], fileName, { type: "application/pdf" }); } catch (e) { file = null; }
+      var out = { blob: blob, file: file, url: URL.createObjectURL(blob), fileName: fileName };
+      order.pdfPendingByMode[mode] = null;
+      order.pdfByMode[mode] = out;
+      return out;
+    }, function (err) {
+      order.pdfPendingByMode[mode] = null;
+      throw err;
+    });
+    order.pdfPendingByMode[mode] = p;
+    return p;
+  }
+
+  function supportsFileShare() {
+    try {
+      if (!navigator.share || !navigator.canShare || !window.File) return false;
+      var probe = new File(["%PDF-1.4"], "bill.pdf", { type: "application/pdf" });
+      return !!navigator.canShare({ files: [probe] });
+    } catch (e) { return false; }
+  }
+
+  function sharePdf(pdf, text, title) {
+    if (!pdf || !pdf.file || !navigator.share) return Promise.resolve("failed");
+    try {
+      return navigator.share({ files: [pdf.file], title: title, text: text }).then(function () {
+        return "shared";
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return "cancelled";
+        return "failed";
+      });
+    } catch (e) { return Promise.resolve("failed"); }
+  }
+
+  function downloadFile(url, fileName) {
+    try {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) { /* nothing to remove */ } }, 1500);
+    } catch (e) { /* the Download button stays on screen */ }
+  }
+
+  function setSendLabel(text, disabled) {
+    var btn = $("bill-send");
+    if (!btn) return;
+    btn.textContent = text;
+    btn.disabled = !!disabled;
+  }
+
+  function showBillStep(order, mode) {
+    var paid = mode === "upi";
+    show("pay-step", false);
+    show("bill-step", true);
+    var titleEl = $("bill-step-title");
+    if (titleEl) titleEl.textContent = paid ? "Payment done" : "Pay on delivery";
+    var textEl = $("bill-step-text");
+    if (textEl) {
+      textEl.textContent = paid
+        ? "Thank you. Your bill PDF is being made and will open on WhatsApp."
+        : "Your bill PDF is being made for your pay-on-delivery order and will open on WhatsApp.";
+    }
+    var totalEl = $("bill-step-total");
+    if (totalEl) totalEl.textContent = K.money(order.total);
+    var modeEl = $("bill-step-mode");
+    if (modeEl) modeEl.textContent = paid ? "Paid by UPI" : "Pay on delivery";
+    var dl = $("bill-download");
+    if (dl) dl.hidden = true;
+    setBillMsg("");
+    setBillHint("");
+    setSendLabel("Preparing your bill PDF…", true);
+    /* Bring the bill card back into view on phones, where the page may be scrolled to the Pay button */
+    try {
+      var card = document.querySelector(".qr-card") || $("bill-step");
+      if (card && card.getBoundingClientRect) {
+        var reduce = K.prefersReducedMotion && K.prefersReducedMotion();
+        var top = Math.max(0, window.pageYOffset + card.getBoundingClientRect().top - 88);
+        window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+      }
+    } catch (e) { /* the bill card is still on screen */ }
+  }
+
+  function desktopSend(order, pdf, waWin) {
+    downloadFile(pdf.url, pdf.fileName);
+    var linkPromise = order.waLink
+      ? Promise.resolve(order.waLink)
+      : waLinkFor(buildReceiptText(order, order.ref, order.dateMs, order.total, order.payment, pdf.fileName, false));
+    return linkPromise.then(function (link) {
+      order.waLink = link;
+      var opened = false;
+      if (waWin && !waWin.closed) {
+        try {
+          waWin.opener = null;
+          waWin.location.href = link;
+          opened = true;
+        } catch (e) { opened = false; }
+      }
+      if (current !== order) return;
+      if (opened) {
+        setBillHint("Your bill PDF has been downloaded and WhatsApp opened with your bill receipt. Attach the downloaded PDF in the chat and press send.", false);
+      } else {
+        setBillHint("Your bill PDF has been downloaded. Tap the button below to open WhatsApp, then attach the downloaded PDF in the chat and press send.", false);
+      }
+    }).catch(function () {
+      if (current !== order) return;
+      setBillHint("Your bill PDF has been downloaded. Tap the button below to open WhatsApp, then attach the downloaded PDF in the chat and press send.", false);
+    });
+  }
+
+  function openWaChat(order) {
+    function go(link) {
+      order.waLink = link;
+      var w = null;
+      try { w = window.open(link, "_blank"); } catch (e) { w = null; }
+      if (!w) window.location.href = link;
+      var file = order.pdf ? order.pdf.fileName : "bill PDF";
+      setBillHint("WhatsApp opened with your bill receipt. Attach the downloaded PDF (" + file + ") in the chat and press send.", false);
+    }
+    if (order.waLink) { go(order.waLink); return; }
+    var text = buildReceiptText(order, order.ref, order.dateMs, order.total, order.payment, order.pdf ? order.pdf.fileName : "", false);
+    waLinkFor(text).then(go).catch(function () {
+      setBillMsg("WhatsApp could not be opened. Call the shop on " + K.shop.phoneText + ".", true);
+    });
+  }
+
+  function confirmPayment(mode) {
+    var order = current;
+    if (!order || order.busy) return;
+    order.busy = true;
+    order.payment = mode;
+
+    var canShareNow = supportsFileShare();
+    var waWin = null;
+    if (!canShareNow) {
+      /* Open the WhatsApp tab now, inside the tap, so the browser does not block it later */
+      try { waWin = window.open("", "_blank"); } catch (e) { waWin = null; }
+    }
+
+    var cached = order.pdfByMode[mode];
+    var sharePromise = null;
+    if (canShareNow && cached && cached.file) {
+      /* The PDF was made while the customer was paying, so share right inside the tap */
+      var earlyText = buildReceiptText(order, order.ref, order.dateMs, order.total, mode, cached.fileName, true);
+      sharePromise = sharePdf(cached, earlyText, "Khaaas Chocolates bill " + order.ref);
+    }
+
+    showBillStep(order, mode);
+
+    var fileName = "Khaaas-Bill-" + refCode(order.ref) + ".pdf";
+    var chatText = buildReceiptText(order, order.ref, order.dateMs, order.total, mode, fileName, false);
+    var linkPromise = waLinkFor(chatText).catch(function () { return fallbackWaLink(chatText); });
+
+    preparePdf(order, mode).then(function (pdf) {
+      if (current !== order) return;
+      var dl = $("bill-download");
+      if (dl) { dl.href = pdf.url; dl.download = pdf.fileName; dl.hidden = false; }
+      setSendLabel(canShareNow ? "Send bill PDF on WhatsApp" : "Open WhatsApp with my bill PDF", false);
+      return linkPromise.then(function (link) {
+        if (current !== order) return;
+        order.waLink = link;
+        var attempt = sharePromise;
+        if (!attempt && canShareNow && pdf.file) {
+          var shareText = buildReceiptText(order, order.ref, order.dateMs, order.total, mode, pdf.fileName, true);
+          attempt = sharePdf(pdf, shareText, "Khaaas Chocolates bill " + order.ref);
+        }
+        if (!attempt) return desktopSend(order, pdf, waWin);
+        return attempt.then(function (res) {
+          if (current !== order) return;
+          if (res === "shared") {
+            setBillHint("Your bill PDF is opening on WhatsApp. Press send in the chat so the shop gets your bill.", false);
+          } else if (res === "cancelled") {
+            setBillHint("Sharing was cancelled. Tap the button below to send your bill PDF on WhatsApp again.", false);
+          } else {
+            return desktopSend(order, pdf, waWin);
+          }
+        });
+      });
+    }).catch(function (err) {
+      if (waWin && !waWin.closed) { try { waWin.close(); } catch (e) { /* nothing to close */ } }
+      if (current !== order) return;
+      setSendLabel("Try again", false);
+      setBillMsg("We could not make your bill PDF just now. " + K.errText(err), true);
+    }).then(function () {
+      if (current === order) order.busy = false;
+    });
+  }
+
+  function sendAgain() {
+    var order = current;
+    if (!order || order.busy) return;
+    if (!order.pdf) { confirmPayment(order.payment || "upi"); return; }
+    if (supportsFileShare() && order.pdf.file) {
+      var shareText = buildReceiptText(order, order.ref, order.dateMs, order.total, order.payment, order.pdf.fileName, true);
+      order.busy = true;
+      sharePdf(order.pdf, shareText, "Khaaas Chocolates bill " + order.ref).then(function (res) {
+        if (current !== order) return;
+        if (res === "shared") {
+          setBillHint("Your bill PDF is opening on WhatsApp. Press send in the chat so the shop gets your bill.", false);
+        } else if (res === "cancelled") {
+          setBillHint("Sharing was cancelled. Tap the button below to send your bill PDF on WhatsApp again.", false);
+        } else {
+          openWaChat(order);
+        }
+      }).then(function () {
+        if (current === order) order.busy = false;
+      });
+      return;
+    }
+    openWaChat(order);
+  }
+
+  function showPaidStage(row, ref, dateMs, upi, total) {
     show("bag-stage", false);
     show("paid-stage", true);
+    show("pay-step", true);
+    show("bill-step", false);
+
+    current = {
+      row: row,
+      items: items.slice(),
+      ref: ref,
+      dateMs: dateMs,
+      total: total,
+      upi: upi,
+      payment: null,
+      busy: false,
+      waLink: null,
+      pdf: null,
+      pdfByMode: {},
+      pdfPendingByMode: {}
+    };
+
+    try {
+      window.history.replaceState(null, "", "checkout.html?order=" + encodeURIComponent(row.id || ""));
+    } catch (e) { /* the page still works without rewriting the address */ }
 
     var kicker = $("paid-kicker");
     if (kicker) kicker.textContent = "Order " + ref + " placed";
@@ -293,15 +608,6 @@
     if (upiEl) upiEl.textContent = K.shop.upiId;
     var fallbackUpi = $("qr-fallback-upi");
     if (fallbackUpi) fallbackUpi.textContent = K.shop.upiId;
-
-    var wa = $("wa-open");
-    if (wa) wa.href = waLink;
-    var hint = $("wa-hint");
-    if (hint) {
-      hint.textContent = autoOpened
-        ? "WhatsApp opened in a new tab with your bill receipt. Press send there so the shop gets your order, or open it again here."
-        : "Tap Open WhatsApp with my bill, then press send there so the shop gets your order.";
-    }
 
     var refEl = $("receipt-ref");
     if (refEl) refEl.textContent = ref;
@@ -349,13 +655,23 @@
     }
 
     var track = $("track-order");
-    if (track) track.href = "order.html?order=" + encodeURIComponent(row.id);
+    if (track) track.href = "order.html?order=" + encodeURIComponent(row.id || "");
 
     renderQr(upi);
+
+    /* Make the UPI bill PDF quietly in the background so it is ready the moment payment is confirmed */
+    preparePdf(current, "upi").catch(function () { /* made again when the customer taps I have paid */ });
 
     var reduce = K.prefersReducedMotion && K.prefersReducedMotion();
     try { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   }
+
+  var paidConfirm = $("paid-confirm");
+  if (paidConfirm) paidConfirm.addEventListener("click", function () { confirmPayment("upi"); });
+  var paidCod = $("paid-cod");
+  if (paidCod) paidCod.addEventListener("click", function () { confirmPayment("cod"); });
+  var billSend = $("bill-send");
+  if (billSend) billSend.addEventListener("click", sendAgain);
 
   var form = $("checkout-form");
   if (form) form.addEventListener("submit", function (e) {
@@ -384,10 +700,6 @@
       if (lines.length) values[t.items] = lines;
     });
 
-    /* Open the WhatsApp tab now, inside the tap, so the browser does not block it after saving */
-    var waWin = null;
-    try { waWin = window.open("", "_blank"); } catch (err) { waWin = null; }
-
     placing = true;
     var btn = $("checkout-submit");
     if (btn) { btn.disabled = true; btn.textContent = "Placing your order…"; btn.classList.add("is-loading"); }
@@ -396,21 +708,9 @@
       var ref = K.orderRef(row);
       var created = row && row.createdAt ? new Date(row.createdAt).getTime() : Date.now();
       var dateMs = isNaN(created) ? Date.now() : created;
-      var text = buildReceiptText(row, ref, dateMs, total);
       var upi = upiUri(total, ref);
-      return waLinkFor(text).then(function (waLink) {
-        var opened = false;
-        if (waWin && !waWin.closed) {
-          try {
-            waWin.opener = null;
-            waWin.location.href = waLink;
-            opened = true;
-          } catch (err2) { opened = false; }
-        }
-        showPaidStage(row, ref, dateMs, waLink, upi, total, opened);
-      });
+      showPaidStage(row, ref, dateMs, upi, total);
     }).catch(function (err) {
-      if (waWin && !waWin.closed) { try { waWin.close(); } catch (err3) { /* nothing to close */ } }
       placing = false;
       if (btn) { btn.disabled = false; btn.textContent = "Pay " + K.money(total); btn.classList.remove("is-loading"); }
       if (err && err.fields) {
