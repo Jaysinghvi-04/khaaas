@@ -280,7 +280,7 @@
   }
 
   function refreshAll() {
-    loadProducts();
+    K.repairPreviewBarPrices().then(loadProducts);
     loadOrders();
     loadReviews();
   }
@@ -467,7 +467,7 @@
   /* ---------------- Start ---------------- */
 
   function boot() {
-    loadProducts();
+    K.repairPreviewBarPrices().then(loadProducts);
     loadOrders();
     loadReviews();
   }

@@ -161,5 +161,5 @@
     });
   });
 
-  loadCart();
+  K.repairPreviewBarPrices().then(loadCart);
 })();

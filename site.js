@@ -420,7 +420,7 @@
   /* ---------------- Start ---------------- */
 
   renderCart();
-  loadAllProducts();
+  K.repairPreviewBarPrices().then(loadAllProducts);
   loadReviews();
   K.mountReview(document.querySelector("[data-review-root]"), {
     onPosted: loadReviews,

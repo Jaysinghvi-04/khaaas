@@ -71,6 +71,40 @@
     var p = row && row.price;
     return typeof p === "number" && p > 0 ? p : 0;
   };
+
+  /* Preview sample bars were added before prices were known. When the owner opens the
+     Preview, fill those sample rows once with the bar prices in zocri.json samples. */
+  K.previewBarPrices = {
+    almond: 17900, nutty: 17900, kunafa: 19900, caramel: 18900, oreo: 18900,
+    crackle: 16900, "choco-biscuit": 16900, "candy-pop": 17900, "tuti-fruiti": 16900
+  };
+  var previewRepairBusy = null;
+  K.repairPreviewBarPrices = function () {
+    if (previewRepairBusy) return previewRepairBusy;
+    var z = window.zocri;
+    if (!z) return Promise.resolve(0);
+    previewRepairBusy = z.ready().then(function (info) {
+      if (!info || info.space !== "preview") return 0;
+      return z.auth.user().then(function (user) {
+        if (!user || !user.owner) return 0;
+        return z.table("bars").list({ limit: 50 }).then(function (rows) {
+          var jobs = [];
+          rows.forEach(function (row) {
+            var price = K.previewBarPrices[K.flavourKey(row.name)];
+            if (K.priceOf(row) > 0 || !price) return;
+            jobs.push(z.table("bars").change(row.id, { price: price }, { version: row.version }).catch(function () { return null; }));
+          });
+          return Promise.all(jobs).then(function (done) {
+            return done.filter(Boolean).length;
+          });
+        });
+      });
+    }).catch(function () { return 0; }).then(function (n) {
+      previewRepairBusy = null;
+      return n;
+    });
+    return previewRepairBusy;
+  };
   K.esc = function (s) {
     return String(s === null || s === undefined ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
