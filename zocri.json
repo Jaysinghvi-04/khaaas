@@ -18,7 +18,7 @@
       "id": "new-order",
       "on": "add",
       "to": "owner",
-      "body": "{{name}} placed a pay-on-delivery order.",
+      "body": "{{name}} placed a new order.",
       "table": "orders",
       "title": "New Khaaas order"
     }

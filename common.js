@@ -25,6 +25,8 @@
     name: "Khaaas Chocolates",
     phone: "+919468925294",
     phoneText: "+91 94689 25294",
+    whatsapp: "+919468925294",
+    upiId: "9468925294@upi",
     email: "khaaaschocolates@gmail.com",
     address: "Shastri Circle, Udaipur, Rajasthan",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Shastri%20Circle%2C%20Udaipur%2C%20Rajasthan"
