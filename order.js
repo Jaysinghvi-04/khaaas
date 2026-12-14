@@ -65,10 +65,11 @@
 
     var list = $("order-items");
     list.innerHTML = "";
-    K.orderLines(row).forEach(function (line) {
+    K.orderLines(row).forEach(function (line, i) {
       var title = K.productTitle(line.type.key, line.name);
       var li = document.createElement("li");
       li.className = "sum-item";
+      li.style.setProperty("--i", String(i));
       li.innerHTML =
         '<img src="' + esc(K.photoFor({ name: line.name }, line.type.key)) + '" width="56" height="56" alt="" loading="lazy">' +
         "<div>" +
@@ -79,7 +80,13 @@
       list.appendChild(li);
     });
     var total = K.orderTotal(row);
-    $("order-total").textContent = total > 0 ? K.money(total) : "To be confirmed";
+    var totalEl = $("order-total");
+    if (total > 0) {
+      if (K.countTo) K.countTo(totalEl, 0, total, { duration: 850 });
+      else totalEl.textContent = K.money(total);
+    } else {
+      totalEl.textContent = "To be confirmed";
+    }
 
     var details = $("order-details");
     details.innerHTML = "";

@@ -40,7 +40,7 @@
     var list = $("sum-items");
     list.innerHTML = "";
     var total = 0;
-    items.forEach(function (it) {
+    items.forEach(function (it, i) {
       var t = K.type(it.table);
       var title = K.productTitle(t.key, it.row.name);
       var price = K.priceOf(it.row);
@@ -48,6 +48,7 @@
       total += line;
       var li = document.createElement("li");
       li.className = "sum-item";
+      li.style.setProperty("--i", String(i));
       li.innerHTML =
         '<img src="' + K.esc(K.photoFor(it.row, it.table)) + '" width="56" height="56" alt="" loading="lazy">' +
         "<div>" +
@@ -57,7 +58,11 @@
         '<span class="sum-price">' + K.esc(K.money(line)) + "</span>";
       list.appendChild(li);
     });
-    $("sum-total").textContent = K.money(total);
+    var totalEl = $("sum-total");
+    if (totalEl) {
+      if (K.countTo) K.countTo(totalEl, 0, total, { duration: 700 });
+      else totalEl.textContent = K.money(total);
+    }
   }
 
   function loadCart() {
@@ -144,12 +149,12 @@
 
     placing = true;
     var btn = $("checkout-submit");
-    if (btn) { btn.disabled = true; btn.textContent = "Placing your order…"; }
+    if (btn) { btn.disabled = true; btn.textContent = "Placing your order…"; btn.classList.add("is-loading"); }
     z.table("orders").add(values).then(function (row) {
       window.location.href = "order.html?order=" + encodeURIComponent(row.id);
     }).catch(function (err) {
       placing = false;
-      if (btn) { btn.disabled = false; btn.textContent = "Place order · Pay on delivery"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Place order · Pay on delivery"; btn.classList.remove("is-loading"); }
       if (err && err.fields) {
         err.fields.forEach(function (f) {
           if (f.column === "name" || f.column === "phone" || f.column === "address" || f.column === "city" || f.column === "pincode" || f.column === "note") {

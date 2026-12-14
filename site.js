@@ -10,6 +10,9 @@
     products: { bars: [], bites: [], capsules: [] },
     loaded: false,
     cart: [],
+    lastSubtotal: null,
+    removing: false,
+    qtyBump: false,
     dialogRow: null,
     dialogQty: 1,
     lastFocus: null
@@ -222,12 +225,33 @@
     card.querySelector("[data-media]").addEventListener("click", function () { openDialog(row); });
     card.querySelector("[data-detail]").addEventListener("click", function () { openDialog(row); });
     var addBtn = card.querySelector("[data-add]");
-    if (addBtn) addBtn.addEventListener("click", function () { addToCart(row, 1); });
+    if (addBtn) addBtn.addEventListener("click", function () { addToCart(row, 1, addBtn); });
     return card;
   }
 
   /* ---------------- Type tabs ---------------- */
 
+  var typeTabs = document.querySelector(".type-tabs");
+  var typePill = typeTabs ? typeTabs.querySelector(".type-pill") : null;
+  var shopSection = $("shop");
+  function placeTypePill() {
+    if (!typeTabs || !typePill) return;
+    var active = typeTabs.querySelector(".type-tab.is-active");
+    if (!active) return;
+    var tr = typeTabs.getBoundingClientRect();
+    var ar = active.getBoundingClientRect();
+    if (!ar.width) return;
+    typePill.style.width = ar.width + "px";
+    typePill.style.transform = "translateX(" + (ar.left - tr.left - typeTabs.clientLeft) + "px)";
+    typePill.style.opacity = "1";
+  }
+  if (typeTabs && typePill) {
+    typeTabs.classList.add("has-pill");
+    placeTypePill();
+    window.addEventListener("resize", placeTypePill);
+    window.addEventListener("load", placeTypePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTypePill).catch(function () {});
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".type-tab"), function (tab) {
     tab.addEventListener("click", function () {
       var key = tab.getAttribute("data-type");
@@ -239,8 +263,15 @@
         t.classList.toggle("is-active", on);
         t.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      placeTypePill();
+      if (shopSection) shopSection.setAttribute("data-format", key);
       var blurb = $("type-blurb");
-      if (blurb) blurb.textContent = type.blurb;
+      if (blurb) {
+        blurb.textContent = type.blurb;
+        blurb.classList.remove("is-swap");
+        void blurb.offsetWidth;
+        blurb.classList.add("is-swap");
+      }
       renderGrid();
     });
   });
@@ -285,23 +316,26 @@
     if (price) {
       var qty = document.createElement("div");
       qty.className = "qty";
-      qty.innerHTML = '<button type="button" data-minus aria-label="Decrease quantity">−</button><span aria-live="polite">' + state.dialogQty + '</span><button type="button" data-plus aria-label="Increase quantity">+</button>';
+      qty.innerHTML = '<button type="button" data-minus aria-label="Decrease quantity">−</button><span class="' + (state.qtyBump ? "is-bump" : "") + '" aria-live="polite">' + state.dialogQty + '</span><button type="button" data-plus aria-label="Increase quantity">+</button>';
+      state.qtyBump = false;
       box.appendChild(qty);
       var add = document.createElement("button");
       add.type = "button";
       add.className = "btn btn-caramel";
       add.textContent = "Add to cart";
       add.addEventListener("click", function () {
-        addToCart(row, state.dialogQty);
+        addToCart(row, state.dialogQty, add);
         closeDialog();
       });
       box.appendChild(add);
       qty.querySelector("[data-minus]").addEventListener("click", function () {
         state.dialogQty = Math.max(1, state.dialogQty - 1);
+        state.qtyBump = true;
         renderDialogActions();
       });
       qty.querySelector("[data-plus]").addEventListener("click", function () {
         state.dialogQty = Math.min(20, state.dialogQty + 1);
+        state.qtyBump = true;
         renderDialogActions();
       });
     } else {
@@ -339,25 +373,51 @@
       return sum + (row ? K.priceOf(row) * c.qty : 0);
     }, 0);
   }
-  function addToCart(row, qty) {
+  function addToCart(row, qty, sourceEl) {
     var table = row.__table;
     var add = Math.max(1, Math.min(20, Number(qty) || 1));
     var line = null;
     for (var i = 0; i < state.cart.length; i++) {
       if (state.cart[i].table === table && state.cart[i].id === row.id) { line = state.cart[i]; break; }
     }
+    var wasEmpty = state.cart.length === 0;
     if (line) line.qty = Math.min(99, line.qty + add);
     else state.cart.push({ table: table, id: row.id, qty: add });
-    renderCart(true);
+    if (K.flyToCart) K.flyToCart(K.photoFor(row, table), sourceEl || null);
+    if (sourceEl) {
+      sourceEl.classList.remove("is-added");
+      void sourceEl.offsetWidth;
+      sourceEl.classList.add("is-added");
+      setTimeout(function () { sourceEl.classList.remove("is-added"); }, 560);
+    }
+    renderCart(true, { animateAll: wasEmpty, enterKey: table + ":" + row.id });
     K.showToast(K.productTitle(row.__type, row.name) + (add > 1 ? " × " + add : "") + " added to your box.");
   }
   function setQty(index, qty) {
-    if (!state.cart[index]) return;
-    if (qty <= 0) state.cart.splice(index, 1);
-    else state.cart[index].qty = Math.min(99, qty);
-    renderCart();
+    if (state.removing || !state.cart[index]) return;
+    if (qty <= 0) {
+      var body = $("cart-items");
+      var rowEl = body ? body.querySelector('.cart-item[data-index="' + index + '"]') : null;
+      var reduce = K.prefersReducedMotion && K.prefersReducedMotion();
+      var finish = function () {
+        state.removing = false;
+        state.cart.splice(index, 1);
+        renderCart(false, { emptyReveal: state.cart.length === 0 });
+      };
+      if (rowEl && !reduce) {
+        state.removing = true;
+        rowEl.classList.add("is-leaving");
+        setTimeout(finish, 270);
+      } else {
+        finish();
+      }
+      return;
+    }
+    state.cart[index].qty = Math.min(99, qty);
+    renderCart(false, { bumpIndex: index });
   }
-  function renderCart(pop) {
+  function renderCart(pop, opts) {
+    opts = opts || {};
     var count = cartCount();
     var countEl = $("cart-count");
     var openBtn = $("cart-open");
@@ -375,9 +435,18 @@
     var foot = $("cart-foot");
     if (!body) return;
     body.innerHTML = "";
+    var total = cartSubtotal();
     if (!state.cart.length) {
-      if (emptyNote) emptyNote.hidden = false;
+      if (emptyNote) {
+        emptyNote.hidden = false;
+        if (opts.animateAll || opts.emptyReveal) {
+          emptyNote.classList.remove("is-in");
+          void emptyNote.offsetWidth;
+          emptyNote.classList.add("is-in");
+        }
+      }
       if (foot) foot.hidden = true;
+      state.lastSubtotal = 0;
       return;
     }
     if (emptyNote) emptyNote.hidden = true;
@@ -388,8 +457,11 @@
       var t = K.type(c.table);
       var title = K.productTitle(t.key, row.name);
       var price = K.priceOf(row);
+      var enter = opts.animateAll || (opts.enterKey && opts.enterKey === c.table + ":" + c.id);
       var item = document.createElement("div");
-      item.className = "cart-item";
+      item.className = "cart-item" + (enter ? " is-enter" : "");
+      item.setAttribute("data-index", String(index));
+      if (enter) item.style.setProperty("--i", String(index));
       item.innerHTML =
         '<img src="' + K.esc(K.photoFor(row)) + '" width="64" height="64" alt="" loading="lazy">' +
         '<div class="cart-item-info">' +
@@ -400,7 +472,7 @@
         '<div class="cart-item-side">' +
           '<div class="qty">' +
             '<button type="button" data-minus aria-label="One less ' + K.esc(title) + '"' + (c.qty <= 1 ? " disabled" : "") + ">−</button>" +
-            '<span aria-live="polite">' + c.qty + "</span>" +
+            '<span class="' + (opts.bumpIndex === index ? "is-bump" : "") + '" aria-live="polite">' + c.qty + "</span>" +
             '<button type="button" data-plus aria-label="One more ' + K.esc(title) + '"' + (c.qty >= 20 ? " disabled" : "") + ">+</button>" +
           "</div>" +
           '<button type="button" class="cart-remove">Remove</button>' +
@@ -411,7 +483,12 @@
       body.appendChild(item);
     });
     var totalEl = $("cart-total");
-    if (totalEl) totalEl.textContent = K.money(cartSubtotal());
+    if (totalEl) {
+      var previous = state.lastSubtotal;
+      if (previous !== null && previous !== total && K.countTo) K.countTo(totalEl, previous, total, { duration: 480 });
+      else totalEl.textContent = K.money(total);
+    }
+    state.lastSubtotal = total;
     var checkout = $("cart-checkout");
     if (checkout) checkout.href = K.cartLink(state.cart);
   }
@@ -424,6 +501,7 @@
     cartLayer.classList.add("is-open");
     cartLayer.setAttribute("aria-hidden", "false");
     document.documentElement.style.overflow = "hidden";
+    window.requestAnimationFrame(function () { renderCart(false, { animateAll: true }); });
     var panel = $("cart-panel");
     if (panel) panel.focus();
   }

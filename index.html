@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="assets/fonts/cormorant-garamond/cormorant-garamond.css">
   <link rel="stylesheet" href="assets/fonts/manrope/manrope.css">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="flourish.css">
   <script src="/_zocri/zocri.js" defer></script>
   <script src="common.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="flourish.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body class="page-home">
@@ -163,76 +165,77 @@
     <!-- Scene 2: the nine flavours travel sideways as you scroll -->
     <section class="scene strip" id="flavours" data-scene aria-label="Our nine flavours">
       <div class="strip-stage" data-stage>
+        <div class="strip-ambient" aria-hidden="true"><i></i><i></i></div>
         <div class="strip-head">
           <p class="kicker">The nine</p>
-          <h2 class="strip-title">Nine flavours, <em>one obsession.</em></h2>
+          <h2 class="strip-title" data-mask data-reveal>Nine flavours, <em>one obsession.</em></h2>
         </div>
         <div class="strip-viewport">
           <div class="strip-row" data-scrub="x:0..-2600">
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#E7C39A">
               <picture>
                 <source type="image/avif" srcset="assets/img/almond-640.avif 640w, assets/img/almond-960.avif 960w, assets/img/almond-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/almond-640.webp" srcset="assets/img/almond-640.webp 640w, assets/img/almond-960.webp 960w, assets/img/almond-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Almond chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">01</span><h3>Almond</h3><p>Smooth milk chocolate with roasted almonds and a rich almond crunch.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#DBA36B">
               <picture>
                 <source type="image/avif" srcset="assets/img/nutty-640.avif 640w, assets/img/nutty-960.avif 960w, assets/img/nutty-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/nutty-640.webp" srcset="assets/img/nutty-640.webp 640w, assets/img/nutty-960.webp 960w, assets/img/nutty-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Nutty chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">02</span><h3>Nutty</h3><p>Smooth milk chocolate with roasted almonds and cashews, a rich nutty crunch and kishmish.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#B9CF8C">
               <picture>
                 <source type="image/avif" srcset="assets/img/kunafa-640.avif 640w, assets/img/kunafa-960.avif 960w, assets/img/kunafa-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/kunafa-640.webp" srcset="assets/img/kunafa-640.webp 640w, assets/img/kunafa-960.webp 960w, assets/img/kunafa-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Kunafa chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">03</span><h3>Kunafa</h3><p>Smooth milk chocolate with handmade pistachio paste, white chocolate and crunchy vermicelli.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#E6A57E">
               <picture>
                 <source type="image/avif" srcset="assets/img/caramel-640.avif 640w, assets/img/caramel-960.avif 960w, assets/img/caramel-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/caramel-640.webp" srcset="assets/img/caramel-640.webp 640w, assets/img/caramel-960.webp 960w, assets/img/caramel-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Caramel chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">04</span><h3>Caramel</h3><p>Smooth milk chocolate with handmade caramel, fresh cream, salted butter and white chocolate.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#C7B5D6">
               <picture>
                 <source type="image/avif" srcset="assets/img/oreo-640.avif 640w, assets/img/oreo-960.avif 960w, assets/img/oreo-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/oreo-640.webp" srcset="assets/img/oreo-640.webp 640w, assets/img/oreo-960.webp 960w, assets/img/oreo-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Oreo chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">05</span><h3>Oreo</h3><p>Smooth milk chocolate with crunchy Oreo pieces and white chocolate, with no added sugars.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#F0CE8E">
               <picture>
                 <source type="image/avif" srcset="assets/img/crackle-640.avif 640w, assets/img/crackle-960.avif 960w, assets/img/crackle-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/crackle-640.webp" srcset="assets/img/crackle-640.webp 640w, assets/img/crackle-960.webp 960w, assets/img/crackle-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Crackle chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">06</span><h3>Crackle</h3><p>Smooth milk chocolate with a delightful crunch of rice balls, with no added sugars.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#C98F63">
               <picture>
                 <source type="image/avif" srcset="assets/img/choco-biscuit-640.avif 640w, assets/img/choco-biscuit-960.avif 960w, assets/img/choco-biscuit-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/choco-biscuit-640.webp" srcset="assets/img/choco-biscuit-640.webp 640w, assets/img/choco-biscuit-960.webp 960w, assets/img/choco-biscuit-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Choco Biscuit chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">07</span><h3>Choco Biscuit</h3><p>Smooth milk chocolate with a crunchy biscuit filling, with no added sugars.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#F2A0BE">
               <picture>
                 <source type="image/avif" srcset="assets/img/candy-pop-640.avif 640w, assets/img/candy-pop-960.avif 960w, assets/img/candy-pop-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/candy-pop-640.webp" srcset="assets/img/candy-pop-640.webp 640w, assets/img/candy-pop-960.webp 960w, assets/img/candy-pop-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Candy Pop chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">08</span><h3>Candy Pop</h3><p>Smooth milk chocolate with a playful crunch of colourful candies, with no added sugars.</p></div>
             </article>
-            <article class="flavour-card">
+            <article class="flavour-card" data-reveal data-accent="#E88E8E">
               <picture>
                 <source type="image/avif" srcset="assets/img/tuti-fruiti-640.avif 640w, assets/img/tuti-fruiti-960.avif 960w, assets/img/tuti-fruiti-1280.avif 1280w" sizes="(max-width: 900px) 78vw, 29vw">
                 <img src="assets/img/tuti-fruiti-640.webp" srcset="assets/img/tuti-fruiti-640.webp 640w, assets/img/tuti-fruiti-960.webp 960w, assets/img/tuti-fruiti-1280.webp 1280w" sizes="(max-width: 900px) 78vw, 29vw" width="1536" height="1024" alt="Tuti Fruiti chocolate bar poster" loading="lazy" decoding="async">
               </picture>
               <div class="flavour-info"><span class="flavour-num">09</span><h3>Tuti Fruiti</h3><p>Smooth milk chocolate with a delightful blend of tutti fruits and cherry.</p></div>
             </article>
-            <article class="flavour-card flavour-end">
+            <article class="flavour-card flavour-end" data-reveal>
               <span class="flavour-num">The full nine</span>
               <h3>All of them, <em>in your box.</em></h3>
               <p>Every flavour comes as a bar, as bites or as capsules. Build your box and pay on delivery.</p>
@@ -271,20 +274,22 @@
     </section>
 
     <!-- Shop: bars, bites and capsules -->
-    <section class="shop" id="shop" aria-label="Shop chocolates">
+    <section class="shop" id="shop" data-format="bars" aria-label="Shop chocolates">
       <svg class="drip drip-top" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path fill="#2A1711" d="M0,0 H1440 V40 C1404,40 1384,46 1380,64 C1378,94 1374,124 1352,124 C1330,124 1326,94 1324,68 C1322,50 1300,44 1268,44 C1220,48 1180,58 1148,52 C1136,54 1134,66 1132,82 C1130,110 1124,126 1104,126 C1084,126 1078,108 1076,84 C1074,64 1060,52 1030,50 C972,48 916,58 868,52 C842,54 840,70 838,88 C836,110 828,120 812,120 C794,120 788,106 786,88 C784,66 766,52 730,50 C672,48 612,58 560,52 C540,56 538,74 536,96 C534,120 524,134 504,134 C484,134 476,118 474,98 C472,74 456,54 420,50 C366,46 314,56 268,52 C254,56 252,72 250,84 C248,102 238,110 222,110 C206,110 198,100 196,84 C194,66 178,52 144,50 C96,46 48,48 0,44 Z"/>
       </svg>
+      <span class="shop-ambient" aria-hidden="true"><i></i><i></i></span>
       <div class="wrap">
         <header class="section-head">
           <p class="kicker" data-reveal>The shop</p>
-          <h2 class="section-title" data-reveal>Three ways to <em>fall in love.</em></h2>
+          <h2 class="section-title" data-reveal data-mask>Three ways to <em>fall in love.</em></h2>
           <p class="section-sub" data-reveal data-reveal-delay="100">Every flavour comes as a bar, as bites or as capsules. Pick a type, pick your flavours and pay when your order arrives.</p>
         </header>
 
         <div class="shop-note" id="shop-note" hidden></div>
 
         <div class="type-tabs" role="group" aria-label="Choose a chocolate type">
+          <span class="type-pill" aria-hidden="true"></span>
           <button type="button" class="type-tab is-active" data-type="bars" aria-pressed="true">Bars</button>
           <button type="button" class="type-tab" data-type="bites" aria-pressed="false">Bites</button>
           <button type="button" class="type-tab" data-type="capsules" aria-pressed="false">Capsules</button>
@@ -292,7 +297,15 @@
         <p class="type-blurb" id="type-blurb">The full flavour, slow-set into a classic bar.</p>
 
         <div class="product-grid" id="product-grid" aria-live="polite">
-          <p class="loading-line">Loading the chocolates…</p>
+          <p class="sr-only" role="status">Loading the chocolates…</p>
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+            <div class="product-card skeleton-card"><span class="sk sk-media"></span><div class="sk-body"><span class="sk sk-line sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk-foot"><span class="sk sk-price"></span><span class="sk sk-btn"></span></span></div></div>
+          </div>
         </div>
         <p class="shop-empty" id="shop-empty" hidden>The chocolates are being arranged. Please check again in a moment.</p>
 
@@ -321,11 +334,16 @@
       <div class="wrap">
         <header class="section-head">
           <p class="kicker kicker-dark" data-reveal>Customer love</p>
-          <h2 class="section-title" data-reveal>Sweet words from <em>our people.</em></h2>
+          <h2 class="section-title" data-reveal data-mask>Sweet words from <em>our people.</em></h2>
         </header>
 
         <div class="reviews-grid" id="reviews-grid" aria-live="polite">
-          <p class="loading-line loading-dark">Loading reviews…</p>
+          <p class="sr-only" role="status">Loading reviews…</p>
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="review-card skeleton-card skeleton-card--light"><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></div>
+            <div class="review-card skeleton-card skeleton-card--light"><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></div>
+            <div class="review-card skeleton-card skeleton-card--light"><span class="sk sk-line sk-short"></span><span class="sk sk-line"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span></div>
+          </div>
         </div>
         <p class="reviews-empty" id="reviews-empty" hidden>No reviews yet. Ordered from Khaaas? Yours can be the first.</p>
         <p class="sample-note" id="reviews-sample-note" hidden>Preview: these are sample reviews. Real customer reviews replace them as they arrive.</p>
@@ -387,7 +405,7 @@
       <div class="wrap visit-grid">
         <div class="visit-copy">
           <p class="kicker" data-reveal>Visit us</p>
-          <h2 class="section-title" data-reveal>Find us at <em>Shastri Circle.</em></h2>
+          <h2 class="section-title" data-reveal data-mask>Find us at <em>Shastri Circle.</em></h2>
           <p class="section-sub" data-reveal data-reveal-delay="100">Khaaas Chocolates is a handmade chocolate shop in the heart of Udaipur. Drop by the store any hour of the day, or call and we will help you pick.</p>
           <ul class="visit-list">
             <li>
@@ -458,6 +476,11 @@
         <h2>Shop owner</h2>
         <a href="admin.html">Owner desk</a>
         <span>Orders, prices and reviews</span>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true">
+      <div class="footer-giant-track">
+        <span>Khaaas</span><i>✦</i><span class="is-italic">Made to be remembered</span><i>✦</i><span class="is-italic">Handmade in Udaipur</span><i>✦</i><span>Khaaas</span><i>✦</i><span class="is-italic">Nine flavours</span><i>✦</i>
       </div>
     </div>
     <div class="wrap footer-base">
