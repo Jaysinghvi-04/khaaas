@@ -70,7 +70,7 @@
       var li = document.createElement("li");
       li.className = "sum-item";
       li.innerHTML =
-        '<img src="' + esc(K.photoFor({ name: line.name })) + '" width="56" height="56" alt="" loading="lazy">' +
+        '<img src="' + esc(K.photoFor({ name: line.name }, line.type.key)) + '" width="56" height="56" alt="" loading="lazy">' +
         "<div>" +
           '<span class="sum-name">' + line.qty + " × " + esc(title) + "</span>" +
           '<span class="sum-sub">' + esc(line.type.label) + (line.unit ? " · " + esc(K.money(line.unit)) + " each" : "") + "</span>" +

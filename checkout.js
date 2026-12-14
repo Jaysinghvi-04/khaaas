@@ -49,7 +49,7 @@
       var li = document.createElement("li");
       li.className = "sum-item";
       li.innerHTML =
-        '<img src="' + K.esc(K.photoFor(it.row)) + '" width="56" height="56" alt="" loading="lazy">' +
+        '<img src="' + K.esc(K.photoFor(it.row, it.table)) + '" width="56" height="56" alt="" loading="lazy">' +
         "<div>" +
           '<span class="sum-name">' + K.esc(title) + "</span>" +
           '<span class="sum-sub">' + K.esc(t.label) + " · " + it.qty + " × " + K.esc(K.money(price)) + "</span>" +

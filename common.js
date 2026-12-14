@@ -105,17 +105,22 @@
     return out + "</span>";
   };
 
-  /* Photos: owner-uploaded photo if present, otherwise the supplied flavour poster */
-  K.photoFor = function (row) {
+  /* Photos: owner-uploaded photo if present, otherwise the supplied poster for the flavour and type */
+  K.assetKey = function (row, typeKey) {
+    var key = K.flavourKey(row && row.name);
+    var t = K.type(typeKey || (row && (row.__type || row.__table)) || "");
+    return t && t.key === "bites" ? "bites-" + key : key;
+  };
+  K.photoFor = function (row, typeKey) {
     if (row && row.photo && window.zocri && window.zocri.files) {
       return /^https?:\/\//i.test(row.photo) ? row.photo : window.zocri.files.url(row.photo);
     }
-    var key = K.flavourKey(row && row.name);
-    return "assets/img/" + key + "-960.webp";
+    return "assets/img/" + K.assetKey(row, typeKey) + "-960.webp";
   };
   K.pictureHTML = function (row, sizes, alt, eager, isSample) {
-    var key = K.flavourKey(row && row.name);
-    var known = K.flavours.some(function (f) { return f.key === key; });
+    var fkey = K.flavourKey(row && row.name);
+    var key = K.assetKey(row);
+    var known = K.flavours.some(function (f) { return f.key === fkey; });
     var loading = eager ? ' loading="eager"' : ' loading="lazy"';
     if (!known || (row.photo && !isSample)) {
       return '<img src="' + K.esc(K.photoFor(row)) + '" width="1536" height="1024" alt="' + K.esc(alt) + '"' + loading + ' decoding="async">';

@@ -162,7 +162,7 @@
     var el = document.createElement("div");
     el.className = "price-row";
     el.innerHTML =
-      '<img class="price-thumb" src="' + esc(K.photoFor(row)) + '" width="68" height="68" alt="" loading="lazy">' +
+      '<img class="price-thumb" src="' + esc(K.photoFor(row, t.key)) + '" width="68" height="68" alt="" loading="lazy">' +
       '<div class="price-main">' +
         '<div class="price-title"><h4>' + esc(title) + '</h4><span class="row-state' + (priced ? " is-live" : "") + '">' + (priced ? "In the shop at " + esc(K.money(row.price)) : "Not on sale yet") + "</span></div>" +
         '<div class="price-fields">' +
@@ -235,7 +235,7 @@
       var stateEl = el.querySelector(".row-state");
       stateEl.textContent = priced ? "In the shop at " + K.money(row.price) : "Not on sale yet";
       stateEl.classList.toggle("is-live", priced);
-      el.querySelector(".price-thumb").src = K.photoFor(row);
+      el.querySelector(".price-thumb").src = K.photoFor(row, t.key);
       priceInput.value = priced ? String(row.price / 100) : "";
       descInput.value = row.description || "";
       fileInput.value = "";

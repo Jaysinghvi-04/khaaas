@@ -180,6 +180,186 @@
         {"path":"assets/img/tuti-fruiti-1536.webp","width":1536,"height":1024,"bytes":157670}
       ],
       "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/tuti-fruiti-640.avif 640w, assets/img/tuti-fruiti-960.avif 960w, assets/img/tuti-fruiti-1280.avif 1280w, assets/img/tuti-fruiti-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/tuti-fruiti-1280.webp\" srcset=\"assets/img/tuti-fruiti-640.webp 640w, assets/img/tuti-fruiti-960.webp 960w, assets/img/tuti-fruiti-1280.webp 1280w, assets/img/tuti-fruiti-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-almond": {
+      "source": "assets/bites-almond.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-almond-640.avif 640w, assets/img/bites-almond-960.avif 960w, assets/img/bites-almond-1280.avif 1280w, assets/img/bites-almond-1536.avif 1536w",
+      "webp": "assets/img/bites-almond-640.webp 640w, assets/img/bites-almond-960.webp 960w, assets/img/bites-almond-1280.webp 1280w, assets/img/bites-almond-1536.webp 1536w",
+      "src": "assets/img/bites-almond-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-almond-640.avif","width":640,"height":427,"bytes":25587},
+        {"path":"assets/img/bites-almond-640.webp","width":640,"height":427,"bytes":44652},
+        {"path":"assets/img/bites-almond-960.avif","width":960,"height":640,"bytes":45832},
+        {"path":"assets/img/bites-almond-960.webp","width":960,"height":640,"bytes":81868},
+        {"path":"assets/img/bites-almond-1280.avif","width":1280,"height":853,"bytes":69324},
+        {"path":"assets/img/bites-almond-1280.webp","width":1280,"height":853,"bytes":124526},
+        {"path":"assets/img/bites-almond-1536.avif","width":1536,"height":1024,"bytes":87763},
+        {"path":"assets/img/bites-almond-1536.webp","width":1536,"height":1024,"bytes":161226}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-almond-640.avif 640w, assets/img/bites-almond-960.avif 960w, assets/img/bites-almond-1280.avif 1280w, assets/img/bites-almond-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-almond-1280.webp\" srcset=\"assets/img/bites-almond-640.webp 640w, assets/img/bites-almond-960.webp 960w, assets/img/bites-almond-1280.webp 1280w, assets/img/bites-almond-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-nutty": {
+      "source": "assets/bites-nutty.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-nutty-640.avif 640w, assets/img/bites-nutty-960.avif 960w, assets/img/bites-nutty-1280.avif 1280w, assets/img/bites-nutty-1536.avif 1536w",
+      "webp": "assets/img/bites-nutty-640.webp 640w, assets/img/bites-nutty-960.webp 960w, assets/img/bites-nutty-1280.webp 1280w, assets/img/bites-nutty-1536.webp 1536w",
+      "src": "assets/img/bites-nutty-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-nutty-640.avif","width":640,"height":427,"bytes":25819},
+        {"path":"assets/img/bites-nutty-640.webp","width":640,"height":427,"bytes":45092},
+        {"path":"assets/img/bites-nutty-960.avif","width":960,"height":640,"bytes":46664},
+        {"path":"assets/img/bites-nutty-960.webp","width":960,"height":640,"bytes":82636},
+        {"path":"assets/img/bites-nutty-1280.avif","width":1280,"height":853,"bytes":70404},
+        {"path":"assets/img/bites-nutty-1280.webp","width":1280,"height":853,"bytes":126582},
+        {"path":"assets/img/bites-nutty-1536.avif","width":1536,"height":1024,"bytes":90205},
+        {"path":"assets/img/bites-nutty-1536.webp","width":1536,"height":1024,"bytes":162650}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-nutty-640.avif 640w, assets/img/bites-nutty-960.avif 960w, assets/img/bites-nutty-1280.avif 1280w, assets/img/bites-nutty-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-nutty-1280.webp\" srcset=\"assets/img/bites-nutty-640.webp 640w, assets/img/bites-nutty-960.webp 960w, assets/img/bites-nutty-1280.webp 1280w, assets/img/bites-nutty-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-kunafa": {
+      "source": "assets/bites-kunafa.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-kunafa-640.avif 640w, assets/img/bites-kunafa-960.avif 960w, assets/img/bites-kunafa-1280.avif 1280w, assets/img/bites-kunafa-1536.avif 1536w",
+      "webp": "assets/img/bites-kunafa-640.webp 640w, assets/img/bites-kunafa-960.webp 960w, assets/img/bites-kunafa-1280.webp 1280w, assets/img/bites-kunafa-1536.webp 1536w",
+      "src": "assets/img/bites-kunafa-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-kunafa-640.avif","width":640,"height":427,"bytes":28152},
+        {"path":"assets/img/bites-kunafa-640.webp","width":640,"height":427,"bytes":49834},
+        {"path":"assets/img/bites-kunafa-960.avif","width":960,"height":640,"bytes":51216},
+        {"path":"assets/img/bites-kunafa-960.webp","width":960,"height":640,"bytes":92050},
+        {"path":"assets/img/bites-kunafa-1280.avif","width":1280,"height":853,"bytes":77694},
+        {"path":"assets/img/bites-kunafa-1280.webp","width":1280,"height":853,"bytes":140468},
+        {"path":"assets/img/bites-kunafa-1536.avif","width":1536,"height":1024,"bytes":98545},
+        {"path":"assets/img/bites-kunafa-1536.webp","width":1536,"height":1024,"bytes":184002}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-kunafa-640.avif 640w, assets/img/bites-kunafa-960.avif 960w, assets/img/bites-kunafa-1280.avif 1280w, assets/img/bites-kunafa-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-kunafa-1280.webp\" srcset=\"assets/img/bites-kunafa-640.webp 640w, assets/img/bites-kunafa-960.webp 960w, assets/img/bites-kunafa-1280.webp 1280w, assets/img/bites-kunafa-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-caramel": {
+      "source": "assets/bites-caramel.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-caramel-640.avif 640w, assets/img/bites-caramel-960.avif 960w, assets/img/bites-caramel-1280.avif 1280w, assets/img/bites-caramel-1536.avif 1536w",
+      "webp": "assets/img/bites-caramel-640.webp 640w, assets/img/bites-caramel-960.webp 960w, assets/img/bites-caramel-1280.webp 1280w, assets/img/bites-caramel-1536.webp 1536w",
+      "src": "assets/img/bites-caramel-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-caramel-640.avif","width":640,"height":427,"bytes":27434},
+        {"path":"assets/img/bites-caramel-640.webp","width":640,"height":427,"bytes":46966},
+        {"path":"assets/img/bites-caramel-960.avif","width":960,"height":640,"bytes":49152},
+        {"path":"assets/img/bites-caramel-960.webp","width":960,"height":640,"bytes":86292},
+        {"path":"assets/img/bites-caramel-1280.avif","width":1280,"height":853,"bytes":73440},
+        {"path":"assets/img/bites-caramel-1280.webp","width":1280,"height":853,"bytes":131516},
+        {"path":"assets/img/bites-caramel-1536.avif","width":1536,"height":1024,"bytes":93656},
+        {"path":"assets/img/bites-caramel-1536.webp","width":1536,"height":1024,"bytes":168286}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-caramel-640.avif 640w, assets/img/bites-caramel-960.avif 960w, assets/img/bites-caramel-1280.avif 1280w, assets/img/bites-caramel-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-caramel-1280.webp\" srcset=\"assets/img/bites-caramel-640.webp 640w, assets/img/bites-caramel-960.webp 960w, assets/img/bites-caramel-1280.webp 1280w, assets/img/bites-caramel-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-oreo": {
+      "source": "assets/bites-oreo.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-oreo-640.avif 640w, assets/img/bites-oreo-960.avif 960w, assets/img/bites-oreo-1280.avif 1280w, assets/img/bites-oreo-1536.avif 1536w",
+      "webp": "assets/img/bites-oreo-640.webp 640w, assets/img/bites-oreo-960.webp 960w, assets/img/bites-oreo-1280.webp 1280w, assets/img/bites-oreo-1536.webp 1536w",
+      "src": "assets/img/bites-oreo-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-oreo-640.avif","width":640,"height":427,"bytes":27796},
+        {"path":"assets/img/bites-oreo-640.webp","width":640,"height":427,"bytes":49156},
+        {"path":"assets/img/bites-oreo-960.avif","width":960,"height":640,"bytes":50279},
+        {"path":"assets/img/bites-oreo-960.webp","width":960,"height":640,"bytes":89870},
+        {"path":"assets/img/bites-oreo-1280.avif","width":1280,"height":853,"bytes":76897},
+        {"path":"assets/img/bites-oreo-1280.webp","width":1280,"height":853,"bytes":137824},
+        {"path":"assets/img/bites-oreo-1536.avif","width":1536,"height":1024,"bytes":97009},
+        {"path":"assets/img/bites-oreo-1536.webp","width":1536,"height":1024,"bytes":178446}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-oreo-640.avif 640w, assets/img/bites-oreo-960.avif 960w, assets/img/bites-oreo-1280.avif 1280w, assets/img/bites-oreo-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-oreo-1280.webp\" srcset=\"assets/img/bites-oreo-640.webp 640w, assets/img/bites-oreo-960.webp 960w, assets/img/bites-oreo-1280.webp 1280w, assets/img/bites-oreo-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-crackle": {
+      "source": "assets/bites-crackle.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-crackle-640.avif 640w, assets/img/bites-crackle-960.avif 960w, assets/img/bites-crackle-1280.avif 1280w, assets/img/bites-crackle-1536.avif 1536w",
+      "webp": "assets/img/bites-crackle-640.webp 640w, assets/img/bites-crackle-960.webp 960w, assets/img/bites-crackle-1280.webp 1280w, assets/img/bites-crackle-1536.webp 1536w",
+      "src": "assets/img/bites-crackle-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-crackle-640.avif","width":640,"height":427,"bytes":27316},
+        {"path":"assets/img/bites-crackle-640.webp","width":640,"height":427,"bytes":47090},
+        {"path":"assets/img/bites-crackle-960.avif","width":960,"height":640,"bytes":50780},
+        {"path":"assets/img/bites-crackle-960.webp","width":960,"height":640,"bytes":87786},
+        {"path":"assets/img/bites-crackle-1280.avif","width":1280,"height":853,"bytes":76331},
+        {"path":"assets/img/bites-crackle-1280.webp","width":1280,"height":853,"bytes":134104},
+        {"path":"assets/img/bites-crackle-1536.avif","width":1536,"height":1024,"bytes":96176},
+        {"path":"assets/img/bites-crackle-1536.webp","width":1536,"height":1024,"bytes":171118}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-crackle-640.avif 640w, assets/img/bites-crackle-960.avif 960w, assets/img/bites-crackle-1280.avif 1280w, assets/img/bites-crackle-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-crackle-1280.webp\" srcset=\"assets/img/bites-crackle-640.webp 640w, assets/img/bites-crackle-960.webp 960w, assets/img/bites-crackle-1280.webp 1280w, assets/img/bites-crackle-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-choco-biscuit": {
+      "source": "assets/bites-choco-biscuit.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-choco-biscuit-640.avif 640w, assets/img/bites-choco-biscuit-960.avif 960w, assets/img/bites-choco-biscuit-1280.avif 1280w, assets/img/bites-choco-biscuit-1536.avif 1536w",
+      "webp": "assets/img/bites-choco-biscuit-640.webp 640w, assets/img/bites-choco-biscuit-960.webp 960w, assets/img/bites-choco-biscuit-1280.webp 1280w, assets/img/bites-choco-biscuit-1536.webp 1536w",
+      "src": "assets/img/bites-choco-biscuit-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-choco-biscuit-640.avif","width":640,"height":427,"bytes":27601},
+        {"path":"assets/img/bites-choco-biscuit-640.webp","width":640,"height":427,"bytes":49416},
+        {"path":"assets/img/bites-choco-biscuit-960.avif","width":960,"height":640,"bytes":49959},
+        {"path":"assets/img/bites-choco-biscuit-960.webp","width":960,"height":640,"bytes":90986},
+        {"path":"assets/img/bites-choco-biscuit-1280.avif","width":1280,"height":853,"bytes":75464},
+        {"path":"assets/img/bites-choco-biscuit-1280.webp","width":1280,"height":853,"bytes":137728},
+        {"path":"assets/img/bites-choco-biscuit-1536.avif","width":1536,"height":1024,"bytes":95825},
+        {"path":"assets/img/bites-choco-biscuit-1536.webp","width":1536,"height":1024,"bytes":179690}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-choco-biscuit-640.avif 640w, assets/img/bites-choco-biscuit-960.avif 960w, assets/img/bites-choco-biscuit-1280.avif 1280w, assets/img/bites-choco-biscuit-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-choco-biscuit-1280.webp\" srcset=\"assets/img/bites-choco-biscuit-640.webp 640w, assets/img/bites-choco-biscuit-960.webp 960w, assets/img/bites-choco-biscuit-1280.webp 1280w, assets/img/bites-choco-biscuit-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-candy-pop": {
+      "source": "assets/bites-candy-pop.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-candy-pop-640.avif 640w, assets/img/bites-candy-pop-960.avif 960w, assets/img/bites-candy-pop-1280.avif 1280w, assets/img/bites-candy-pop-1536.avif 1536w",
+      "webp": "assets/img/bites-candy-pop-640.webp 640w, assets/img/bites-candy-pop-960.webp 960w, assets/img/bites-candy-pop-1280.webp 1280w, assets/img/bites-candy-pop-1536.webp 1536w",
+      "src": "assets/img/bites-candy-pop-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-candy-pop-640.avif","width":640,"height":427,"bytes":28626},
+        {"path":"assets/img/bites-candy-pop-640.webp","width":640,"height":427,"bytes":50504},
+        {"path":"assets/img/bites-candy-pop-960.avif","width":960,"height":640,"bytes":52549},
+        {"path":"assets/img/bites-candy-pop-960.webp","width":960,"height":640,"bytes":93460},
+        {"path":"assets/img/bites-candy-pop-1280.avif","width":1280,"height":853,"bytes":79652},
+        {"path":"assets/img/bites-candy-pop-1280.webp","width":1280,"height":853,"bytes":143524},
+        {"path":"assets/img/bites-candy-pop-1536.avif","width":1536,"height":1024,"bytes":101034},
+        {"path":"assets/img/bites-candy-pop-1536.webp","width":1536,"height":1024,"bytes":187348}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-candy-pop-640.avif 640w, assets/img/bites-candy-pop-960.avif 960w, assets/img/bites-candy-pop-1280.avif 1280w, assets/img/bites-candy-pop-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-candy-pop-1280.webp\" srcset=\"assets/img/bites-candy-pop-640.webp 640w, assets/img/bites-candy-pop-960.webp 960w, assets/img/bites-candy-pop-1280.webp 1280w, assets/img/bites-candy-pop-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
+    },
+    "assets/img/bites-tuti-fruiti": {
+      "source": "assets/bites-tuti-fruiti.png",
+      "width": 1536,
+      "height": 1024,
+      "widths": [640,960,1280,1536],
+      "avif": "assets/img/bites-tuti-fruiti-640.avif 640w, assets/img/bites-tuti-fruiti-960.avif 960w, assets/img/bites-tuti-fruiti-1280.avif 1280w, assets/img/bites-tuti-fruiti-1536.avif 1536w",
+      "webp": "assets/img/bites-tuti-fruiti-640.webp 640w, assets/img/bites-tuti-fruiti-960.webp 960w, assets/img/bites-tuti-fruiti-1280.webp 1280w, assets/img/bites-tuti-fruiti-1536.webp 1536w",
+      "src": "assets/img/bites-tuti-fruiti-1280.webp",
+      "files": [
+        {"path":"assets/img/bites-tuti-fruiti-640.avif","width":640,"height":427,"bytes":27471},
+        {"path":"assets/img/bites-tuti-fruiti-640.webp","width":640,"height":427,"bytes":47916},
+        {"path":"assets/img/bites-tuti-fruiti-960.avif","width":960,"height":640,"bytes":50547},
+        {"path":"assets/img/bites-tuti-fruiti-960.webp","width":960,"height":640,"bytes":88866},
+        {"path":"assets/img/bites-tuti-fruiti-1280.avif","width":1280,"height":853,"bytes":77144},
+        {"path":"assets/img/bites-tuti-fruiti-1280.webp","width":1280,"height":853,"bytes":136350},
+        {"path":"assets/img/bites-tuti-fruiti-1536.avif","width":1536,"height":1024,"bytes":97603},
+        {"path":"assets/img/bites-tuti-fruiti-1536.webp","width":1536,"height":1024,"bytes":172870}
+      ],
+      "html": "<picture><source type=\"image/avif\" srcset=\"assets/img/bites-tuti-fruiti-640.avif 640w, assets/img/bites-tuti-fruiti-960.avif 960w, assets/img/bites-tuti-fruiti-1280.avif 1280w, assets/img/bites-tuti-fruiti-1536.avif 1536w\" sizes=\"100vw\"><img src=\"assets/img/bites-tuti-fruiti-1280.webp\" srcset=\"assets/img/bites-tuti-fruiti-640.webp 640w, assets/img/bites-tuti-fruiti-960.webp 960w, assets/img/bites-tuti-fruiti-1280.webp 1280w, assets/img/bites-tuti-fruiti-1536.webp 1536w\" sizes=\"100vw\" width=\"1536\" height=\"1024\" alt=\"\" loading=\"lazy\" decoding=\"async\"></picture>"
     }
   },
   "videos": {},
